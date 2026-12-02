@@ -2,7 +2,7 @@ package
 {
    import net.wg.gui.components.tooltips.inblocks.blocks.ActionTextParameterBlock;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol460")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol464")]
    public dynamic class ActionTextParameterBlockUI extends ActionTextParameterBlock
    {
       

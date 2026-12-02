@@ -2,7 +2,7 @@ package
 {
    import net.wg.gui.components.tooltips.inblocks.blocks.CrewSkillsBlock;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol431")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol435")]
    public dynamic class CrewSkillsBlockUI extends CrewSkillsBlock
    {
       

@@ -2,7 +2,7 @@ package
 {
    import net.wg.gui.lobby.vehicleCustomization.tooltips.inblocks.blocks.CustomizationItemPropertyBlock;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol428")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol432")]
    public dynamic class CustomizationItemPropertyBlockUI extends CustomizationItemPropertyBlock
    {
       

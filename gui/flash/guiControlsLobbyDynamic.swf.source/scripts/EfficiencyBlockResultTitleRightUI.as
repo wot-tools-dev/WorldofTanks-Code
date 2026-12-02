@@ -2,7 +2,7 @@ package
 {
    import net.wg.gui.components.tooltips.inblocks.blocks.TextBlock;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol489")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol493")]
    public dynamic class EfficiencyBlockResultTitleRightUI extends TextBlock
    {
       

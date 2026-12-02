@@ -1,0 +1,115 @@
+{
+	"__type__": "cgf::PrefabResource::RawData",
+	"objects": {
+		"children": [
+			{
+				"components": {
+					"BW::Particle": {
+						"autoStart": true,
+						"disabledDomains": [
+							"Server"
+						],
+						"effect": "particles/Environment/winter_raid_26/abilities/ability_guided_missiles_trail_02.eff",
+						"emissionRate": 1.0,
+						"emissionSize": {
+							"x": 0.0,
+							"y": 0.0,
+							"z": 0.0
+						},
+						"epicenterOffset": {
+							"x": 0.0,
+							"y": 0.0,
+							"z": 0.0
+						},
+						"fps": 1.0,
+						"gravity": 1.0,
+						"opacity": 1.0,
+						"startSpeed": {
+							"x": 1.0,
+							"y": 1.0
+						},
+						"tintColor": {
+							"value": 4294967295
+						},
+						"windWeight": 1.0
+					},
+					"cgf::TransformComponent": {
+						"position": {
+							"x": -6.103519990574569e-05,
+							"y": 0.0,
+							"z": -2.436000108718872
+						}
+					}
+				},
+				"name": "effect",
+				"uuid": "e3d06411-263a-4f29-9dd4-51cb5697e0de"
+			},
+			{
+				"components": {
+					"BW::DynamicModel": {
+						"castShadows": false,
+						"decorType": "0",
+						"disabledDomains": [
+							"Server"
+						],
+						"modelName": "grinch/vehicles/german/G89_Leopard1_grinch_improved/normal/lod0/Pencil.model"
+					},
+					"cgf::TransformComponent": {
+						"position": {
+							"x": 0.0,
+							"y": 0.0,
+							"z": -1.5
+						}
+					}
+				},
+				"name": "Model",
+				"uuid": "9acf1515-8c52-43ee-890c-8966f48c9761"
+			}
+		],
+		"components": {
+			"BW::Sound3DComponent": {
+				"AutoStart": true,
+				"Event name": "ev_grinch_gameplay_ability_guided_missile_shoot",
+				"Fade time": 0.0,
+				"Fade type": 4,
+				"Object name": "grinch_gameplay_ability_guided_missile_shoot",
+				"Volume": 1.0,
+				"disabledDomains": [
+					"Server"
+				]
+			},
+			"cgf::TransformComponent": {},
+			"cgf::network::NetworkComponent": {
+				"disabledDomains": [
+					"Editor"
+				]
+			},
+			"cgf::network::NetworkEntity": {
+				"disabledDomains": [
+					"Editor"
+				]
+			},
+			"cgf::network::NetworkTransformComponent": {
+				"detailed": true,
+				"disabledDomains": [
+					"Editor"
+				],
+				"filterType": "LINEAR_FILTER"
+			},
+			"script::GrinchMissileCollisionComponent": {},
+			"script::OnMissileDisappearComponent": {
+				"disabledDomains": [
+					"Client",
+					"Editor"
+				],
+				"linkedComponent": "ffffffff-ffff-ffff-ffff-ffffffffffff",
+				"prefab": "content/CGFPrefabs/grinch/abilities/missile_damage_area_yellow.prefab",
+				"useTransform": "0"
+			}
+		},
+		"name": "missile",
+		"uuid": "00000000-0000-0000-0000-000000000000"
+	},
+	"version": 5,
+	"versionModules": {}
+}

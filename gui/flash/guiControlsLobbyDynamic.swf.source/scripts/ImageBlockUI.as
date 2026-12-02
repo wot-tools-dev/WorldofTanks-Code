@@ -2,7 +2,7 @@ package
 {
    import net.wg.gui.components.tooltips.inblocks.blocks.ImageBlock;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol416")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol420")]
    public dynamic class ImageBlockUI extends ImageBlock
    {
       

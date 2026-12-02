@@ -2,7 +2,7 @@ package
 {
    import net.wg.gui.components.tooltips.inblocks.blocks.TextParameterWithIconBlock;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol346")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol350")]
    public dynamic class TextParameterWithIconBlockUI extends TextParameterWithIconBlock
    {
       

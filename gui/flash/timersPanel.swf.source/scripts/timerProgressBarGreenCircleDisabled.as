@@ -2,7 +2,7 @@ package
 {
    import net.wg.gui.battle.views.destroyTimers.components.CircleProgressBar;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol744")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol750")]
    public dynamic class timerProgressBarGreenCircleDisabled extends CircleProgressBar
    {
       

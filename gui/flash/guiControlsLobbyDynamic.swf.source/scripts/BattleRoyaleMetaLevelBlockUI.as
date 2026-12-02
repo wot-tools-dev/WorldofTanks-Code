@@ -2,7 +2,7 @@ package
 {
    import net.wg.gui.components.tooltips.inblocks.blocks.EpicMetaLevelIconBlock;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol435")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol439")]
    public dynamic class BattleRoyaleMetaLevelBlockUI extends EpicMetaLevelIconBlock
    {
       

@@ -1,0 +1,133 @@
+{
+	"__type__": "cgf::PrefabResource::RawData",
+	"objects": {
+		"children": [
+			{
+				"children": [
+					{
+						"components": {
+							"BW::NodeFollowerComponent": {
+								"disabledDomains": [
+									"Server"
+								],
+								"modelLink": "5266c31e-a881-415e-a4c3-e2f57ea8ad73",
+								"nodeName": "Root_M"
+							},
+							"BW::Sound3DComponent": {
+								"AutoStart": false,
+								"Event name": "hangar_newyear_owl_flyby",
+								"Object name": "hangar_newyear_owl_flyby",
+								"disabledDomains": [
+									"Server"
+								]
+							},
+							"cgf::TransformComponent": {}
+						},
+						"name": "NY27_Owl_01_sfx",
+						"uuid": "0d9fee7f-e412-43b4-9f31-4fd8d11f09b1"
+					}
+				],
+				"components": {
+					"BW::Animator": {
+						"autoStart": true,
+						"disabledDomains": [
+							"Server"
+						],
+						"layers": [
+							{
+								"autoStart": true,
+								"clip": "<Default Clip>",
+								"graphicsPreset": "TYPE_NULL_SHADING",
+								"layerName": "idle",
+								"lodScale": 1,
+								"path": "content/Characters/G147_Kunze_Panzer_HO26_3Dst_Owl_anim_asset/sequences/owl_hangar_animations.ssm",
+								"properties": {
+									"delay": "0",
+									"loop": "0",
+									"loopCount": "-1",
+									"speed": "1"
+								},
+								"weight": 1
+							},
+							{
+								"autoStart": false,
+								"clip": "<Default Clip>",
+								"graphicsPreset": "TYPE_NULL_SHADING",
+								"layerName": "flyaway",
+								"lodScale": 1,
+								"path": "content/Characters/G147_Kunze_Panzer_HO26_3Dst_Owl_anim_asset/animation/games_animations/Owl_flying_out_01.fbx",
+								"properties": {
+									"delay": "0",
+									"loop": "0",
+									"loopCount": "-1",
+									"speed": "1"
+								},
+								"weight": 1
+							}
+						]
+					},
+					"BW::DynamicModel": {
+						"castShadows": false,
+						"decorType": 448,
+						"disabledDomains": [
+							"Server"
+						],
+						"modelName": "content/Characters/G147_Kunze_Panzer_HO26_3Dst_Owl_anim_asset/normal/lod0/Owl_01.model"
+					},
+					"cgf::TransformComponent": {},
+					"script::HighlightComponent": {
+						"color": {
+							"w": 1,
+							"x": 1,
+							"y": 0.77647,
+							"z": 0.25882
+						},
+						"colorIndex": "4",
+						"disabledDomains": [
+							"Server"
+						],
+						"drawerMode": "0",
+						"groupName": "",
+						"overridenHighlightModel": "ffffffff-ffff-ffff-ffff-ffffffffffff"
+					}
+				},
+				"name": "Owl",
+				"uuid": "5266c31e-a881-415e-a4c3-e2f57ea8ad73"
+			}
+		],
+		"components": {
+			"BW::Colliders": {
+				"colliders": [
+					{
+						"__ctype__": "BW::BoxColliderDesc",
+						"__cvalue__": {
+							"transform": "((     0.5,       0,       0,       0), (       0,     0.5,       0,       0), (       0,       0,     0.5,       0), (       0,    0.21,    0.09,       1))"
+						}
+					}
+				],
+				"disabledDomains": [
+					"Server"
+				]
+			},
+			"BW::VSEComponent": {
+				"autoStart": true,
+				"disabledDomains": [
+					"Server",
+					"Editor"
+				],
+				"path": "holiday_ops/vscript/plans/holiday_ops/Owl.xml"
+			},
+			"cgf::TransformComponent": {},
+			"script::SelectionComponent": {
+				"disabledDomains": [
+					"Server"
+				],
+				"highlight": "0"
+			}
+		},
+		"name": "NY27_Owl_01",
+		"uuid": "00000000-0000-0000-0000-000000000000"
+	},
+	"version": 5,
+	"versionModules": {}
+}

@@ -2,7 +2,7 @@ package
 {
    import net.wg.gui.battle.battleRoyale.views.components.BattleRoyaleCounterTimer;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol964")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol970")]
    public dynamic class BattleRoyaleCounterTimerUI extends BattleRoyaleCounterTimer
    {
       

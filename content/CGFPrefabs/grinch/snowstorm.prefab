@@ -1,0 +1,250 @@
+{
+	"__type__": "cgf::PrefabResource::RawData",
+	"objects": {
+		"children": [
+			{
+				"components": {
+					"BW::Animator": {
+						"autoStart": false,
+						"disabledDomains": [
+							"Server"
+						],
+						"layers": [
+							{
+								"autoStart": true,
+								"clip": "<Default Clip>",
+								"graphicsPreset": "TYPE_NULL_SHADING",
+								"layerName": "0",
+								"lodScale": 1.0,
+								"path": "particles/eff_sequence/grinch/snowstorm/226_gift_attacks_tornado_02.seq",
+								"properties": {
+									"delay": "0",
+									"loop": "1",
+									"loopCount": "-1",
+									"speed": "1"
+								},
+								"weight": 1.0
+							}
+						]
+					},
+					"cgf::TransformComponent": {
+						"position": {
+							"x": 79.46499633789063,
+							"y": 0.0,
+							"z": -25.391000747680664
+						}
+					}
+				},
+				"name": "tornado_3",
+				"uuid": "97d9a42f-fccf-4a10-9c98-316657f15589"
+			},
+			{
+				"components": {
+					"BW::Animator": {
+						"autoStart": true,
+						"disabledDomains": [
+							"Server"
+						],
+						"layers": [
+							{
+								"autoStart": false,
+								"clip": "<Default Clip>",
+								"graphicsPreset": "TYPE_NULL_SHADING",
+								"layerName": "0",
+								"lodScale": 1.0,
+								"path": "particles/eff_sequence/grinch/snowstorm/226_gift_attacks_snowstorm.seq",
+								"properties": {
+									"delay": "0",
+									"loop": "0",
+									"loopCount": "1",
+									"speed": "1"
+								},
+								"weight": 1.0
+							}
+						]
+					},
+					"cgf::TransformComponent": {}
+				},
+				"name": "sequence",
+				"uuid": "3e14128a-70af-45cf-ab5f-e6c27a32e59a"
+			},
+			{
+				"components": {
+					"BW::Animator": {
+						"autoStart": false,
+						"disabledDomains": [
+							"Server"
+						],
+						"layers": [
+							{
+								"autoStart": true,
+								"clip": "<Default Clip>",
+								"graphicsPreset": "TYPE_NULL_SHADING",
+								"layerName": "0",
+								"lodScale": 1.0,
+								"path": "particles/eff_sequence/grinch/snowstorm/226_gift_attacks_tornado_03.seq",
+								"properties": {
+									"delay": "0",
+									"loop": "1",
+									"loopCount": "-1",
+									"speed": "1"
+								},
+								"weight": 1.0
+							}
+						]
+					},
+					"cgf::TransformComponent": {
+						"position": {
+							"x": 1.8289999961853027,
+							"y": 0.0,
+							"z": 82.44400024414063
+						}
+					}
+				},
+				"name": "tornado_2",
+				"uuid": "5aff949d-9687-4c27-9322-d2ad4d47e7ef"
+			},
+			{
+				"components": {
+					"BW::Animator": {
+						"autoStart": false,
+						"disabledDomains": [
+							"Server"
+						],
+						"layers": [
+							{
+								"autoStart": true,
+								"clip": "<Default Clip>",
+								"graphicsPreset": "TYPE_NULL_SHADING",
+								"layerName": "0",
+								"lodScale": 1.0,
+								"path": "particles/eff_sequence/grinch/snowstorm/226_gift_attacks_tornado.seq",
+								"properties": {
+									"delay": "0",
+									"loop": "1",
+									"loopCount": "-1",
+									"speed": "1"
+								},
+								"weight": 1.0
+							}
+						]
+					},
+					"cgf::TransformComponent": {
+						"position": {
+							"x": -27.774999618530273,
+							"y": 0.0,
+							"z": -39.885101318359375
+						}
+					}
+				},
+				"name": "tornado_1",
+				"uuid": "2a76c8c9-6a59-4a15-9b1d-a94dd2151ce5"
+			},
+			{
+				"components": {
+					"BW::AreaTriggerComponent": {
+						"disabledDomains": [
+							"Client"
+						]
+					},
+					"BW::CylinderArea": {
+						"disabledDomains": [
+							"Client"
+						],
+						"height": 100.0,
+						"radius": 150.0
+					},
+					"cgf::TransformComponent": {
+						"position": {
+							"x": 0.0,
+							"y": -50.0,
+							"z": 0.0
+						}
+					}
+				},
+				"name": "Area",
+				"uuid": "f994502e-1990-44ae-9145-9c2f5ca13546"
+			}
+		],
+		"components": {
+			"BW::SequenceComponent": {
+				"activeLayer": 1,
+				"autoStart": false,
+				"layers": [
+					{
+						"alwaysEnabled": false,
+						"duration": 10.0,
+						"loop": false,
+						"pauseOnEnd": true,
+						"tracks": [
+							{
+								"endTime": 8.90999984741211,
+								"object": "3e14128a-70af-45cf-ab5f-e6c27a32e59a",
+								"parameters": [],
+								"startTime": 0.0
+							}
+						]
+					}
+				],
+				"speed": "1"
+			},
+			"BW::Sound3DComponent": {
+				"AutoStart": true,
+				"Event name": "ev_grinch_gameplay_gift_event_snowstorm",
+				"Fade time": 0.0,
+				"Fade type": 4,
+				"Object name": "SoundObject_snowstorm",
+				"Volume": 1.0,
+				"disabledDomains": [
+					"Server"
+				]
+			},
+			"cgf::TransformComponent": {},
+			"cgf::network::NetworkComponent": {
+				"disabledDomains": [
+					"Editor"
+				]
+			},
+			"cgf::network::NetworkEntity": {
+				"disabledDomains": [
+					"Editor"
+				]
+			},
+			"cgf::network::NetworkTransformComponent": {
+				"detailed": false,
+				"disabledDomains": [
+					"Editor"
+				],
+				"filterType": "NO_SYNC"
+			},
+			"script::GrinchFreezingTriggerComponent": {
+				"disabledDomains": [
+					"Client"
+				],
+				"trigger": "f994502e-1990-44ae-9145-9c2f5ca13546"
+			},
+			"script::GrinchMinimapMarker": {
+				"areaRadius": "0",
+				"container": "icons",
+				"disabledDomains": [
+					"Server",
+					"Editor"
+				],
+				"disappearanceRadius": "1",
+				"offset": {
+					"x": 0.0,
+					"y": 0.0,
+					"z": 0.0
+				},
+				"onlyTranslation": "0",
+				"reverseDisappearing": "0",
+				"symbol": "snowstormDanger",
+				"type": "dynamic"
+			}
+		},
+		"name": "snowstorm_action",
+		"uuid": "00000000-0000-0000-0000-000000000000"
+	},
+	"version": 5,
+	"versionModules": {}
+}

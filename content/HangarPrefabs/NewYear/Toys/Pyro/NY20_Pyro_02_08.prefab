@@ -1,0 +1,300 @@
+{
+	"__type__": "cgf::PrefabResource::RawData",
+	"objects": {
+		"children": [
+			{
+				"children": [
+					{
+						"children": [
+							{
+								"components": {
+									"BW::OmniLightComponent": {
+										"descriptor": {
+											"castHemisphereShadows": true,
+											"commonLightDesc": {
+												"castShadows": false,
+												"color": {
+													"a": 1,
+													"b": 0.58039,
+													"g": 0.83137,
+													"r": 0.96863
+												},
+												"colorTemperature": 1000,
+												"cookieTexture": "",
+												"decorType": 480,
+												"disableOnGenLights": true,
+												"drawType": "AUTO",
+												"innerRadius": 0,
+												"isScrollingTexture": false,
+												"isVolumetric": false,
+												"lodShift": 50,
+												"multiplier": 36,
+												"outerRadius": 16,
+												"photometricProfile": "",
+												"position": {
+													"x": 0,
+													"y": 0,
+													"z": 0
+												},
+												"scrollingDirection": {
+													"x": 1,
+													"y": 0
+												},
+												"scrollingSpeed": "1",
+												"shadowBias": 0.0001,
+												"shadowsQuality": "Low",
+												"shadowsType": "Dynamic",
+												"tilingFactor": {
+													"x": 1,
+													"y": 1
+												},
+												"useColorTemperature": false,
+												"volumetricIntensity": 0.3
+											}
+										},
+										"disabledDomains": [
+											"Server"
+										]
+									},
+									"cgf::TransformComponent": {
+										"position": {
+											"x": 0,
+											"y": 2,
+											"z": 0
+										}
+									}
+								},
+								"flags": [
+									"SelfInactive"
+								],
+								"name": "light",
+								"uuid": "2f8f6b59-863e-7994-3780-d019f97d3575"
+							},
+							{
+								"children": [
+									{
+										"children": [
+											{
+												"components": {
+													"BW::Animator": {
+														"autoStart": true,
+														"disabledDomains": [
+															"Server"
+														],
+														"layers": [
+															{
+																"autoStart": true,
+																"clip": "<Default Clip>",
+																"graphicsPreset": "TYPE_DEFERRED_SHADING",
+																"layerName": "0",
+																"lodScale": 1,
+																"path": "particles/New_Year/sequences/ny_sparks_group_2g_fairytale.seq",
+																"properties": {
+																	"delay": "0",
+																	"loop": "1",
+																	"loopCount": "-1",
+																	"speed": "1"
+																},
+																"weight": 1
+															}
+														]
+													},
+													"cgf::TransformComponent": {
+														"disabledDomains": [
+															"Server"
+														]
+													}
+												},
+												"name": "Visual",
+												"uuid": "400167ff-acc3-0877-12ba-3644ef2c56ed"
+											}
+										],
+										"components": {
+											"cgf::TransformComponent": {
+												"scale/x": 3.3,
+												"scale/y": 3.3,
+												"scale/z": 3.3
+											}
+										},
+										"flags": [
+											"SelfInactive"
+										],
+										"name": "Night",
+										"uuid": "e4cacb61-b2ca-0913-0b05-cf5e8af6ab47"
+									},
+									{
+										"children": [
+											{
+												"components": {
+													"BW::Animator": {
+														"autoStart": true,
+														"disabledDomains": [
+															"Server"
+														],
+														"layers": [
+															{
+																"autoStart": true,
+																"clip": "<Default Clip>",
+																"graphicsPreset": "TYPE_DEFERRED_SHADING",
+																"layerName": "0",
+																"lodScale": 1,
+																"path": "particles/New_Year/sequences/ny_sparks_group_2g_fairytale.seq",
+																"properties": {
+																	"delay": "0",
+																	"loop": "1",
+																	"loopCount": "-1",
+																	"speed": "1"
+																},
+																"weight": 1
+															}
+														]
+													},
+													"cgf::TransformComponent": {}
+												},
+												"name": "Visual",
+												"uuid": "709d45ea-3d86-73f3-3ef9-160ebf6108a9"
+											}
+										],
+										"components": {
+											"cgf::TransformComponent": {
+												"scale/x": 3.3,
+												"scale/y": 3.3,
+												"scale/z": 3.3
+											}
+										},
+										"flags": [
+											"SelfInactive"
+										],
+										"name": "Day",
+										"uuid": "708e6490-b307-78b0-0ee6-d6619fa88449"
+									}
+								],
+								"components": {
+									"BW::VSEComponent": {
+										"autoStart": true,
+										"disabledDomains": [
+											"Server",
+											"Editor"
+										],
+										"path": "holiday_ops/vscript/plans/holiday_ops/SwitchEnvironment.xml"
+									},
+									"cgf::TransformComponent": {}
+								},
+								"flags": [
+									"SelfInactive"
+								],
+								"name": "day_night",
+								"uuid": "75193555-0851-0a50-3a9b-38da21ae0275"
+							}
+						],
+						"components": {
+							"cgf::TransformComponent": {
+								"disabledDomains": [
+									"Server"
+								]
+							},
+							"script::AppearanceDelayComponent": {
+								"delay": 0.5,
+								"disabledDomains": [
+									"Server"
+								]
+							}
+						},
+						"name": "appearanceDelayOwner",
+						"uuid": "33deb858-2f2c-0589-1521-b43afcb2de02"
+					},
+					{
+						"children": [
+							{
+								"components": {
+									"BW::Particle": {
+										"autoStart": true,
+										"disabledDomains": [
+											"Server"
+										],
+										"effect": "particles/New_Year/effects/new_year_cust_sculpture_g5.eff",
+										"emissionRate": 1,
+										"emissionSize": {
+											"x": 0,
+											"y": 0,
+											"z": 0
+										},
+										"epicenterOffset": {
+											"x": 0,
+											"y": 0,
+											"z": 0
+										},
+										"fps": 1,
+										"gravity": 1,
+										"opacity": 1,
+										"startSpeed": {
+											"x": 1,
+											"y": 1
+										},
+										"tintColor": {
+											"value": 4294967295
+										},
+										"windWeight": 1
+									},
+									"cgf::TransformComponent": {
+										"disabledDomains": [
+											"Server"
+										],
+										"scale/x": 2,
+										"scale/y": 2,
+										"scale/z": 2
+									}
+								},
+								"flags": [
+									"SelfInactive"
+								],
+								"name": "hangEffect",
+								"uuid": "7a37b460-f704-0ca8-28e0-be36a99b4ac1"
+							}
+						],
+						"components": {
+							"cgf::TransformComponent": {
+								"disabledDomains": [
+									"Server"
+								],
+								"scale/x": 1,
+								"scale/y": 1,
+								"scale/z": 1
+							},
+							"script::HangEffectsOwner": {
+								"disabledDomains": [
+									"Server"
+								]
+							}
+						},
+						"name": "hangEffectOwner",
+						"uuid": "c6564314-0106-0e35-0c93-52cd6a715448"
+					}
+				],
+				"components": {
+					"cgf::TransformComponent": {
+						"disabledDomains": [
+							"Server"
+						],
+						"position/x": 0.7,
+						"scale/x": 1,
+						"scale/y": 1,
+						"scale/z": 1
+					}
+				},
+				"name": "Transform",
+				"uuid": "36cc0a57-6067-07fd-0467-4cb5b2fa1621"
+			}
+		],
+		"components": {
+			"cgf::TransformComponent": {
+				"disabledDomains": [
+					"Server"
+				]
+			}
+		},
+		"uuid": "00000000-0000-0000-0000-000000000000"
+	},
+	"version": 5,
+	"versionModules": {}
+}

@@ -1,0 +1,157 @@
+{
+	"__type__": "cgf::PrefabResource::RawData",
+	"objects": {
+		"children": [
+			{
+				"children": [
+					{
+						"components": {
+							"BW::Particle": {
+								"autoStart": true,
+								"disabledDomains": [
+									"Server"
+								],
+								"effect": "particles/New_Year/effects/Ball_appear.eff",
+								"emissionRate": 1.0,
+								"emissionSize": {
+									"x": 0.0,
+									"y": 0.0,
+									"z": 0.0
+								},
+								"epicenterOffset": {
+									"x": 0.0,
+									"y": 0.0,
+									"z": 0.0
+								},
+								"fps": 1.0,
+								"gravity": 1.0,
+								"opacity": 1.0,
+								"startSpeed": {
+									"x": 1.0,
+									"y": 1.0
+								},
+								"tintColor": {
+									"value": 4294967295
+								},
+								"windWeight": 1.0
+							},
+							"cgf::TransformComponent": {
+								"disabledDomains": [
+									"Server"
+								]
+							}
+						},
+						"flags": [
+							"SelfInactive"
+						],
+						"name": "hangEffect",
+						"uuid": "862af043-9469-4195-825d-de2ea67cf46a"
+					}
+				],
+				"components": {
+					"cgf::TransformComponent": {
+						"disabledDomains": [
+							"Server"
+						]
+					},
+					"script::HangEffectsOwner": {
+						"disabledDomains": [
+							"Server"
+						]
+					}
+				},
+				"name": "hangEffectOwner",
+				"uuid": "2d0ca1da-1052-4bab-b4c1-6746ed4ca29b"
+			},
+			{
+				"children": [
+					{
+						"components": {
+							"BW::Animator": {
+								"autoStart": false,
+								"disabledDomains": [
+									"Server"
+								],
+								"dynamicModelLinkType": "Self",
+								"layers": [
+									{
+										"autoStart": false,
+										"clip": "<Default Clip>",
+										"graphicsPreset": "TYPE_NULL_SHADING",
+										"layerName": "0",
+										"lodScale": 1.0,
+										"path": "particles/New_Year/sequences/ny_onclick_ny.seq",
+										"properties": {
+											"delay": "0",
+											"loop": "0",
+											"loopCount": "-1",
+											"speed": "1"
+										},
+										"weight": 1.0
+									}
+								]
+							},
+							"BW::DynamicModel": {
+								"castShadows": false,
+								"decorType": "0",
+								"disabledDomains": [
+									"Server"
+								],
+								"isOverlayEnabled": "0",
+								"modelName": "content/Hangars/hangar_NewYear/Hangar_Customization/Ball/NY21_Ball_05_08/normal/lod0/NY21_Ball_05_08.model"
+							},
+							"BW::VSEComponent": {
+								"autoStart": true,
+								"disabledDomains": [
+									"Server"
+								],
+								"path": "holiday_ops/vscript/plans/holiday_ops/new_balls_plan.xml"
+							},
+							"cgf::TransformComponent": {
+								"disabledDomains": [
+									"Server"
+								]
+							},
+							"script::SelectionComponent": {
+								"disabledDomains": [
+									"Server"
+								],
+								"highlight": "1"
+							}
+						},
+						"flags": [
+							"SelfInactive"
+						],
+						"name": "Visual",
+						"uuid": "52e88150-bbd1-49f3-94d3-1334515333af"
+					}
+				],
+				"components": {
+					"cgf::TransformComponent": {
+						"disabledDomains": [
+							"Server"
+						]
+					},
+					"script::AppearanceDelayComponent": {
+						"delay": 0.5,
+						"disabledDomains": [
+							"Server"
+						]
+					}
+				},
+				"name": "appearanceDelayOwner",
+				"uuid": "9e46dd2f-fa06-45a9-a940-f801d6d8a466"
+			}
+		],
+		"components": {
+			"cgf::TransformComponent": {
+				"disabledDomains": [
+					"Server"
+				]
+			}
+		},
+		"uuid": "00000000-0000-0000-0000-000000000000"
+	},
+	"version": 5,
+	"versionModules": {}
+}

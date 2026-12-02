@@ -2,7 +2,7 @@ package
 {
    import net.wg.gui.components.tooltips.inblocks.blocks.DashLineItemPriceBlock;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol426")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol430")]
    public dynamic class DashLineItemPriceBlockUI extends DashLineItemPriceBlock
    {
       

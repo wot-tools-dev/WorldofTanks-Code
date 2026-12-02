@@ -1,0 +1,1 @@
+function e(e,r){return e.replace(/(\{|%\()\w+(\}|\)s)/g,e=>{const t=0===e.indexOf("%")?2:1;return String(r[e.slice(t,-t)])})}function r(e){return e.replace(/_\w/g,e=>e[1].toUpperCase())}var t=(r=0,t=1)=>e(R.strings.holiday_ops.percentageValue.default(),{value:r.toFixed(t)});export{e as n,r,t};

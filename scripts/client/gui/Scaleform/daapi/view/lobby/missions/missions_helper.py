@@ -1388,6 +1388,14 @@ def getMissionAwardsFormatter():
     return _awardsWindowBonusFormatter
 
 
+def getCardAwardsFormatter():
+    return _cardAwardsFormatter
+
+
+def getDetailedCardAwardsFormatter():
+    return _detailedCardAwardsFormatter
+
+
 def getMapRegionTooltipData(state, quest):
     if quest.isDisabled():
         tooltipData = {'tooltip': makeTooltip(header=quest.getUserName(), body=_ms(TOOLTIPS.PERSONALMISSIONS_MAPREGION_DESCR_DISABLED)),

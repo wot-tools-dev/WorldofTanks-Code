@@ -2,7 +2,7 @@ package
 {
    import net.wg.gui.components.tooltips.IgrQuestProgressBlock;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol478")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol482")]
    public dynamic class igrQuestProgressUI extends IgrQuestProgressBlock
    {
       

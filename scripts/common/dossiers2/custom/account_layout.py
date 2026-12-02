@@ -1014,7 +1014,11 @@ _SINGLE_ACHIEVEMENTS_VALUES = ['titleSniper',
  'hw2026Medal_1',
  'hw2026Medal_2',
  'hw2026Medal_3',
- 'FortRushMedal_2026']
+ 'FortRushMedal_2026',
+ 'HO27_AtmsphrLevel',
+ 'HO27_CelebChallenge',
+ '16YearsOfService',
+ 'grinch_medal_2027']
 _singleAchievementsPopUps = ['titleSniper',
  'invincible',
  'diehard',
@@ -1318,7 +1322,11 @@ _singleAchievementsPopUps = ['titleSniper',
  'hw2026Medal_1',
  'hw2026Medal_2',
  'hw2026Medal_3',
- 'FortRushMedal_2026']
+ 'FortRushMedal_2026',
+ 'HO27_AtmsphrLevel',
+ 'HO27_CelebChallenge',
+ '16YearsOfService',
+ 'grinch_medal_2027']
 _singleAchievementsBlockBuilder = BinarySetDossierBlockBuilder('singleAchievements', _SINGLE_ACHIEVEMENTS_VALUES, SINGLE_ACHIEVEMENTS_DEPENDENCIES, _singleAchievementsPopUps)
 FORT_ACHIEVEMENTS_BLOCK_LAYOUT = ['conqueror',
  'fireAndSword',

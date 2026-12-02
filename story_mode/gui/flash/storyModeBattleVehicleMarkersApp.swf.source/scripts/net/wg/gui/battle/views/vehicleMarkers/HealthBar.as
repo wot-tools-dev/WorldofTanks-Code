@@ -30,6 +30,8 @@ package net.wg.gui.battle.views.vehicleMarkers
       
       public var deltaShineEffect:MovieClip = null;
       
+      public var isSplashRunning:Boolean = false;
+      
       private var _color:String = "green";
       
       private var _maxHealth:Number = NaN;
@@ -39,10 +41,6 @@ package net.wg.gui.battle.views.vehicleMarkers
       private var _beforeLastHit:Number = NaN;
       
       private var _maxHealthMult:Number = NaN;
-      
-      private var _flag:String = String.prototype;
-      
-      private var _isSplashRunning:Boolean = false;
       
       public function HealthBar()
       {
@@ -70,7 +68,6 @@ package net.wg.gui.battle.views.vehicleMarkers
       
       override protected function draw() : void
       {
-         var barColor:String = null;
          var linkage:String = null;
          var healthProgressBarClass:Class = null;
          var progressBar:MovieClip = null;
@@ -83,8 +80,7 @@ package net.wg.gui.battle.views.vehicleMarkers
             {
                removeChild(this.healthBar);
             }
-            barColor = this._color != VehicleMarkersConstants.COLOR_RED && this._color != VehicleMarkersConstants.COLOR_PURPLE && this._color != VehicleMarkersConstants.COLOR_WHITE ? VehicleMarkersConstants.COLOR_GREEN : this._color;
-            linkage = HEALTH_PROGRESS_BAR_PREFIX + barColor;
+            linkage = HEALTH_PROGRESS_BAR_PREFIX + this.getBarColor();
             try
             {
                healthProgressBarClass = getDefinitionByName(linkage) as Class;
@@ -107,6 +103,16 @@ package net.wg.gui.battle.views.vehicleMarkers
          }
       }
       
+      protected function getBarColor() : String
+      {
+         return this._color != VehicleMarkersConstants.COLOR_RED && this._color != VehicleMarkersConstants.COLOR_PURPLE && this._color != VehicleMarkersConstants.COLOR_WHITE ? VehicleMarkersConstants.COLOR_GREEN : this._color;
+      }
+      
+      public function getVisibleWidth() : int
+      {
+         return this.getXForHealth(Math.min(this._currHealth,this._maxHealth),true);
+      }
+      
       public function updateHealth(param1:int, param2:String) : void
       {
          if(this._maxHealth == 0)
@@ -114,13 +120,12 @@ package net.wg.gui.battle.views.vehicleMarkers
             return;
          }
          this.hitSplash.setAnimationType(param2);
-         if(!this._isSplashRunning || param2 != this._flag)
+         if(!this.isSplashRunning)
          {
             this._beforeLastHit = this._currHealth;
-            this._flag = param2;
          }
          this._currHealth = param1;
-         this._isSplashRunning = true;
+         this.isSplashRunning = true;
          this.hitSplash.x = this.getXForHealth(this._currHealth,true);
          var _loc3_:int = this.getXForHealth(this._beforeLastHit,false) - this.hitSplash.x;
          this.hitSplash.scaleX = _loc3_ * ORIGINAL_SPLASH_WIDTH_MULT;
@@ -188,7 +193,7 @@ package net.wg.gui.battle.views.vehicleMarkers
       
       public function showDeltaShineEffect() : void
       {
-         if(!this._isSplashRunning)
+         if(!this.isSplashRunning)
          {
             return;
          }
@@ -203,7 +208,7 @@ package net.wg.gui.battle.views.vehicleMarkers
       
       private function onHitSplashHideHandler(param1:Event) : void
       {
-         this._isSplashRunning = false;
+         this.isSplashRunning = false;
       }
    }
 }

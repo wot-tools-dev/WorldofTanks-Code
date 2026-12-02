@@ -1,0 +1,244 @@
+{
+	"__type__": "cgf::PrefabResource::RawData",
+	"objects": {
+		"children": [
+			{
+				"children": [
+					{
+						"children": [
+							{
+								"children": [
+									{
+										"components": {
+											"BW::DynamicModel": {
+												"castShadows": false,
+												"disabledDomains": [
+													"Server"
+												],
+												"modelName": "content/Hangars/hangar_NewYear/Hangar_Customization/Exposition/NY23_Exposition_Base/normal/lod0/NY23_Exposition_Base_Outline.model"
+											},
+											"cgf::TransformComponent": {}
+										},
+										"name": "outline",
+										"uuid": "d39e1b63-f3da-4adf-9dbf-9b9e16e19a80"
+									}
+								],
+								"components": {
+									"BW::Colliders": {
+										"colliders": [
+											{
+												"__ctype__": "BW::MeshColliderDesc",
+												"__cvalue__": {
+													"modelName": "content/Hangars/hangar_NewYear/Hangar_Customization/Exposition/NY23_Exposition_Base/normal/lod0/NY23_Exposition_Base_Outline.model",
+													"moduleName": "default"
+												}
+											}
+										],
+										"disabledDomains": [
+											"Server"
+										]
+									},
+									"BW::DynamicModel": {
+										"castShadows": true,
+										"disabledDomains": [
+											"Server"
+										],
+										"modelName": "content/Hangars/hangar_NewYear/Hangar_Customization/Exposition/NY23_Exposition_Base/normal/lod0/NY23_Exposition_Base.model"
+									},
+									"BW::VSEComponent": {
+										"autoStart": true,
+										"disabledDomains": [
+											"Server",
+											"Editor"
+										],
+										"path": "holiday_ops/vscript/plans/holiday_ops/FieldKitchen.xml"
+									},
+									"cgf::TransformComponent": {
+										"disabledDomains": [
+											"Server"
+										]
+									},
+									"script::HighlightComponent": {
+										"color": {
+											"w": 1,
+											"x": 0.212,
+											"y": 0.843,
+											"z": 1
+										},
+										"colorIndex": "4",
+										"disabledDomains": [
+											"Server"
+										],
+										"drawerMode": "0",
+										"groupName": "Fair",
+										"overridenHighlightModel": "d39e1b63-f3da-4adf-9dbf-9b9e16e19a80"
+									}
+								},
+								"flags": [
+									"SelfInactive"
+								],
+								"name": "appearance",
+								"uuid": "05ba935f-0aa6-4cf0-b359-ce7b9df540c4"
+							}
+						],
+						"components": {
+							"cgf::TransformComponent": {
+								"disabledDomains": [
+									"Server"
+								]
+							},
+							"script::AppearanceDelayComponent": {
+								"delay": 0.5,
+								"disabledDomains": [
+									"Server"
+								]
+							}
+						},
+						"name": "appearanceDelayOwner",
+						"uuid": "1ed9e99e-4eec-4860-8c42-9a2461c26fcd"
+					},
+					{
+						"children": [
+							{
+								"children": [
+									{
+										"components": {
+											"BW::Animator": {
+												"autoStart": true,
+												"disabledDomains": [
+													"Server"
+												],
+												"layers": [
+													{
+														"autoStart": true,
+														"clip": "<Default Clip>",
+														"graphicsPreset": "TYPE_NULL_SHADING",
+														"layerName": "0",
+														"lodScale": 1,
+														"path": "particles/New_Year/sequences/exposition_appear_circle_day.seq",
+														"properties": {
+															"delay": "0",
+															"loop": "0",
+															"loopCount": "-1",
+															"speed": "1"
+														},
+														"weight": 1
+													}
+												]
+											},
+											"cgf::TransformComponent": {
+												"disabledDomains": [
+													"Server"
+												]
+											}
+										},
+										"flags": [
+											"SelfInactive"
+										],
+										"name": "Day",
+										"uuid": "8f520d55-6976-49ec-ab55-8f6520c9f931"
+									},
+									{
+										"components": {
+											"BW::Animator": {
+												"autoStart": true,
+												"disabledDomains": [
+													"Server"
+												],
+												"layers": [
+													{
+														"autoStart": true,
+														"clip": "<Default Clip>",
+														"graphicsPreset": "TYPE_NULL_SHADING",
+														"layerName": "0",
+														"lodScale": 1,
+														"path": "particles/New_Year/sequences/exposition_appear_circle.seq",
+														"properties": {
+															"delay": "0",
+															"loop": "0",
+															"loopCount": "-1",
+															"speed": "1"
+														},
+														"weight": 1
+													}
+												]
+											},
+											"cgf::TransformComponent": {
+												"disabledDomains": [
+													"Server"
+												]
+											}
+										},
+										"flags": [
+											"SelfInactive"
+										],
+										"name": "Night",
+										"uuid": "f730ec08-e41b-407f-b2a4-e73f8dffb274"
+									}
+								],
+								"components": {
+									"BW::VSEComponent": {
+										"autoStart": true,
+										"disabledDomains": [
+											"Server",
+											"Editor"
+										],
+										"path": "holiday_ops/vscript/plans/holiday_ops/rose_daynight.xml"
+									},
+									"cgf::TransformComponent": {
+										"disabledDomains": [
+											"Server"
+										]
+									}
+								},
+								"flags": [
+									"SelfInactive"
+								],
+								"name": "hangEffect",
+								"uuid": "fa4515cc-7b9f-4ef8-8d76-61249cd4f8fb"
+							}
+						],
+						"components": {
+							"cgf::TransformComponent": {
+								"disabledDomains": [
+									"Server"
+								]
+							},
+							"script::HangEffectsOwner": {
+								"disabledDomains": [
+									"Server"
+								]
+							}
+						},
+						"name": "hangEffectOwner",
+						"uuid": "33d6ed5f-7878-4452-9ee7-77adc929d9b4"
+					}
+				],
+				"components": {
+					"cgf::TransformComponent": {
+						"disabledDomains": [
+							"Server"
+						],
+						"rotation": {
+							"x": -2.7684e-06,
+							"y": 90,
+							"z": -1.0672e-05
+						}
+					}
+				},
+				"name": "Transform",
+				"uuid": "756ab3c5-5d50-4e49-8390-ebf917301c21"
+			}
+		],
+		"components": {
+			"cgf::TransformComponent": {
+				"disabledDomains": [
+					"Server"
+				]
+			}
+		},
+		"uuid": "00000000-0000-0000-0000-000000000000"
+	},
+	"version": 5,
+	"versionModules": {}
+}

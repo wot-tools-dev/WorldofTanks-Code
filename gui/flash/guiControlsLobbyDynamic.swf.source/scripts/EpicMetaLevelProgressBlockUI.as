@@ -2,7 +2,7 @@ package
 {
    import net.wg.gui.components.tooltips.inblocks.blocks.EpicMetaLevelProgressBlock;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol421")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol425")]
    public dynamic class EpicMetaLevelProgressBlockUI extends EpicMetaLevelProgressBlock
    {
       

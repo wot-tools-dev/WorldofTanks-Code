@@ -2,7 +2,7 @@ package timersPanel_fla
 {
    import flash.display.MovieClip;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol382")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol388")]
    public dynamic class pulsingGlow_5 extends MovieClip
    {
       

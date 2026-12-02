@@ -1,0 +1,1 @@
+var e=function(e){return e.Zero="zero",e.Number="number",e.Default="default",e}({});export{e as t};

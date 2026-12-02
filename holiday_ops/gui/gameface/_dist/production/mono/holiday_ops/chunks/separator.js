@@ -1,0 +1,1 @@
+import{r}from"./rolldown-runtime.js";import{ir as s}from"./lib.js";import{S as a}from"./vendor.js";var o=r(a()),t="Separator_36e70452",e=s();function m({classNames:r}){return(0,e.jsx)("div",{className:(0,o.default)(t,r)})}export{m as t};

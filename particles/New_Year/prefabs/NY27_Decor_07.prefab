@@ -1,0 +1,169 @@
+{
+	"__type__": "cgf::PrefabResource::RawData",
+	"objects": {
+		"children": [
+			{
+				"children": [
+					{
+						"components": {
+							"BW::DynamicModel": {
+								"modelName": "content/Hangars/hangar_NewYear/Guests_Customization/Celebrity/Room/h41_NY27_Decor/normal/lod0/h41_NY27_Decor_07.model"
+							},
+							"cgf::TransformComponent": {
+								"rotation/y": 11.16
+							}
+						},
+						"name": "h41_NY27_Decor_07",
+						"uuid": "ce4d4325-9910-4ee6-8146-7c14388b0213"
+					},
+					{
+						"components": {
+							"BW::Particle": {
+								"autoStart": true,
+								"effect": "particles/new_year/effects/ny27_snowball_click.eff"
+							},
+							"cgf::TransformComponent": {
+								"position/y": 0.1787
+							}
+						},
+						"flags": [
+							"SelfInactive"
+						],
+						"name": "on_click",
+						"uuid": "83d320be-78f7-4fe2-aebe-e35f84541da7"
+					},
+					{
+						"components": {
+							"BW::Particle": {
+								"autoStart": true,
+								"effect": "particles/New_Year/effects/NY27_snowball.eff"
+							},
+							"cgf::TransformComponent": {
+								"position/x": 0,
+								"position/y": 0.17876,
+								"position/z": 0,
+								"scale/x": 1,
+								"scale/y": 1,
+								"scale/z": 1
+							}
+						},
+						"flags": [
+							"SelfInactive"
+						],
+						"name": "effect",
+						"uuid": "214ad375-d62c-41a3-9f38-7bb424aca906"
+					}
+				],
+				"components": {
+					"BW::Colliders": {
+						"colliders": [
+							{
+								"__ctype__": "BW::BoxColliderDesc",
+								"__cvalue__": {
+									"transform": "((     0.3,       0,       0,       0), (       0,    0.26,       0,       0), (       0,       0,     0.3,       0), (       0,    0.13,       0,       1))"
+								}
+							}
+						]
+					},
+					"BW::SequenceComponent": {
+						"autoStart": false,
+						"disabledDomains": [
+							"Server"
+						],
+						"layers": [
+							{
+								"alwaysEnabled": false,
+								"duration": 7,
+								"pauseOnEnd": false,
+								"tracks": [
+									{
+										"endTime": 7,
+										"object": "83d320be-78f7-4fe2-aebe-e35f84541da7",
+										"parameters": [
+											{
+												"component": "BW::Particle",
+												"keys": [
+													{
+														"value": {
+															"__ctype__": "float",
+															"__cvalue__": 1
+														}
+													},
+													{
+														"time": 0.47964,
+														"value": {
+															"__ctype__": "float",
+															"__cvalue__": 1
+														}
+													}
+												],
+												"object": "83d320be-78f7-4fe2-aebe-e35f84541da7",
+												"property": [
+													{
+														"__ctype__": "std::string",
+														"__cvalue__": "emissionRate"
+													}
+												]
+											}
+										]
+									},
+									{
+										"endTime": 7,
+										"object": "214ad375-d62c-41a3-9f38-7bb424aca906",
+										"parameters": [
+											{
+												"component": "BW::Particle",
+												"keys": [
+													{
+														"value": {
+															"__ctype__": "float",
+															"__cvalue__": 1
+														}
+													},
+													{
+														"time": 7,
+														"value": {
+															"__ctype__": "float",
+															"__cvalue__": 1
+														}
+													}
+												],
+												"object": "214ad375-d62c-41a3-9f38-7bb424aca906",
+												"property": [
+													{
+														"__ctype__": "std::string",
+														"__cvalue__": "emissionRate"
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					"BW::VSEComponent": {
+						"autoStart": true,
+						"path": "holiday_ops/vscript/plans/holiday_ops/onclick_phone.xml"
+					},
+					"cgf::TransformComponent": {},
+					"script::SelectionComponent": {
+						"disabledDomains": [
+							"Server"
+						],
+						"highlight": "0"
+					}
+				},
+				"name": "Models",
+				"uuid": "e061cc3f-0d8f-4c92-b121-5822948f3489"
+			}
+		],
+		"components": {
+			"cgf::TransformComponent": {}
+		},
+		"name": "NY27_Decor_07",
+		"uuid": "00000000-0000-0000-0000-000000000000"
+	},
+	"version": 5,
+	"versionModules": {}
+}

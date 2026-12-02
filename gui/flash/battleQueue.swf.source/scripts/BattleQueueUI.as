@@ -2,13 +2,13 @@ package
 {
    import net.wg.gui.lobby.battlequeue.BattleQueue;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol90")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol102")]
    public dynamic class BattleQueueUI extends BattleQueue
    {
       
       public function BattleQueueUI()
       {
-         addFrameScript(0,this.frame1,1,this.frame2,2,this.frame3,3,this.frame4,4,this.frame5,5,this.frame6);
+         addFrameScript(0,this.frame1,1,this.frame2,2,this.frame3,3,this.frame4,4,this.frame5,5,this.frame6,6,this.frame7);
          super();
          this.__setProp_listByType_BattleQueueUI_listByType_0();
          this.__setProp_startButton_BattleQueueUI_startButton_0();
@@ -160,6 +160,11 @@ package
       }
       
       internal function frame6() : *
+      {
+         stop();
+      }
+      
+      internal function frame7() : *
       {
          stop();
       }

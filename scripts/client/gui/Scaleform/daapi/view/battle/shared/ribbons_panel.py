@@ -1,5 +1,6 @@
 from __future__ import absolute_import
 import logging
+import typing
 from account_helpers.settings_core.settings_constants import BATTLE_EVENTS, GRAPHICS
 from gui.Scaleform.daapi.view.battle.shared import ribbons_aggregator
 from gui.Scaleform.daapi.view.battle.shared.ribbons_aggregator import DAMAGE_SOURCE
@@ -19,6 +20,8 @@ from items import tankmen
 from items.battle_royale import isSpawnedBot, isBattleRoyale
 from skeletons.account_helpers.settings_core import ISettingsCore
 from skeletons.gui.battle_session import IBattleSessionProvider
+if typing.TYPE_CHECKING:
+    from typing import Optional
 _logger = logging.getLogger(__name__)
 _RIBBON_SOUNDS_ENABLED = True
 _SHOW_RIBBON_SOUND_NAME = 'show_ribbon'
@@ -258,6 +261,10 @@ class BattleRibbonsPanel(RibbonsPanelMeta, IArenaVehiclesController):
     def userPreferences(self):
         return self.__userPreferences
 
+    @property
+    def isVisible(self):
+        return self.__isVisible
+
     @classmethod
     def getBattleEventsSettingsToBattleEfficiencyTypes(cls):
         return _BATTLE_EVENTS_SETTINGS_TO_BATTLE_EFFICIENCY_TYPES
@@ -269,7 +276,7 @@ class BattleRibbonsPanel(RibbonsPanelMeta, IArenaVehiclesController):
             sound = _SHOW_RIBBON_EXP_SOUND_NAME
         self.__playSound(sound)
 
-    def onChange(self):
+    def onChange(self, ribbonId=None):
         self.__playSound(_CHANGE_RIBBON_SOUND_NAME)
 
     def onHide(self, ribbonId):

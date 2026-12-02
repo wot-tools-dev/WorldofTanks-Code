@@ -1,0 +1,244 @@
+{
+	"__type__": "cgf::PrefabResource::RawData",
+	"objects": {
+		"children": [
+			{
+				"children": [
+					{
+						"children": [
+							{
+								"children": [
+									{
+										"components": {
+											"BW::DynamicModel": {
+												"castShadows": false,
+												"decorType": "0",
+												"disabledDomains": [
+													"Server"
+												],
+												"isOverlayEnabled": "0",
+												"modelName": "content/Hangars/hangar_NewYear/Hangar_Customization/Tent/NY21_Tent_Base/normal/lod0/NY21_Tent_Base_Outline.model"
+											},
+											"cgf::TransformComponent": {}
+										},
+										"name": "outline",
+										"uuid": "5548c0a8-8f9f-4019-9390-8f925c4661ed"
+									}
+								],
+								"components": {
+									"BW::Animator": {
+										"autoStart": true,
+										"disabledDomains": [
+											"Server"
+										],
+										"dynamicModelLinkType": "Self",
+										"layers": [
+											{
+												"autoStart": true,
+												"clip": "<Default Clip>",
+												"graphicsPreset": "TYPE_NULL_SHADING",
+												"layerName": "0",
+												"lodScale": 1,
+												"path": "particles/New_Year/sequences/ny20_tent_default.seq",
+												"properties": {
+													"delay": "0",
+													"loop": "1",
+													"loopCount": "-1",
+													"speed": "1"
+												},
+												"weight": 1
+											}
+										]
+									},
+									"BW::Colliders": {
+										"colliders": [
+											{
+												"__ctype__": "BW::MeshColliderDesc",
+												"__cvalue__": {
+													"modelName": "content/Hangars/hangar_NewYear/Hangar_Customization/Tent/NY21_Tent_Base/normal/lod0/NY21_Tent_Base_Outline.model",
+													"moduleName": "default"
+												}
+											}
+										],
+										"disabledDomains": [
+											"Server"
+										]
+									},
+									"BW::DynamicModel": {
+										"castShadows": true,
+										"decorType": "0",
+										"disabledDomains": [
+											"Server"
+										],
+										"isOverlayEnabled": "0",
+										"modelName": "content/Hangars/hangar_NewYear/Hangar_Customization/Tent/NY21_Tent_Base/normal/lod0/NY21_Tent_Base.model"
+									},
+									"BW::VSEComponent": {
+										"autoStart": true,
+										"disabledDomains": [
+											"Server",
+											"Editor"
+										],
+										"path": "holiday_ops/vscript/plans/holiday_ops/FieldKitchen.xml"
+									},
+									"cgf::TransformComponent": {
+										"disabledDomains": [
+											"Server"
+										]
+									},
+									"script::HighlightComponent": {
+										"color": {
+											"w": 1,
+											"x": 0.212,
+											"y": 0.843,
+											"z": 1
+										},
+										"colorIndex": "4",
+										"disabledDomains": [
+											"Server"
+										],
+										"drawerMode": "0",
+										"groupName": "Fair",
+										"overridenHighlightModel": "5548c0a8-8f9f-4019-9390-8f925c4661ed"
+									}
+								},
+								"flags": [
+									"SelfInactive"
+								],
+								"name": "appearance",
+								"uuid": "da76dcf5-d494-4c0f-a275-3701f067f864"
+							},
+							{
+								"components": {
+									"BW::DynamicModel": {
+										"castShadows": false,
+										"decorType": "496",
+										"disabledDomains": [
+											"Server"
+										],
+										"isOverlayEnabled": "0",
+										"modelName": "particles/content_deferred/GFX_models/environment/New_Year/tent_glow_light.model"
+									},
+									"cgf::TransformComponent": {
+										"position": {
+											"x": 0.84562,
+											"y": 0.67435,
+											"z": 1.6451
+										},
+										"scale": {
+											"x": 1,
+											"y": 3,
+											"z": 5
+										}
+									}
+								},
+								"flags": [
+									"SelfInactive"
+								],
+								"name": "Glow",
+								"uuid": "46a85626-a4f7-48af-837e-9fcfb3e3f006"
+							}
+						],
+						"components": {
+							"cgf::TransformComponent": {
+								"disabledDomains": [
+									"Server"
+								]
+							},
+							"script::AppearanceDelayComponent": {
+								"delay": 0.5,
+								"disabledDomains": [
+									"Server"
+								]
+							}
+						},
+						"name": "appearanceDelayOwner",
+						"uuid": "cdcff20b-c726-4f4e-a907-46f704d058a9"
+					},
+					{
+						"children": [
+							{
+								"components": {
+									"BW::Particle": {
+										"autoStart": true,
+										"disabledDomains": [
+											"Server"
+										],
+										"effect": "particles/Environment/hangar/new_year_cust_tent_appear_g5.eff",
+										"emissionRate": 1,
+										"emissionSize": {
+											"x": 0,
+											"y": 0,
+											"z": 0
+										},
+										"epicenterOffset": {
+											"x": 0,
+											"y": 0,
+											"z": 0
+										},
+										"fps": 1,
+										"gravity": 1,
+										"opacity": 1,
+										"startSpeed": {
+											"x": 1,
+											"y": 1
+										},
+										"tintColor": {
+											"value": 4294967295
+										},
+										"windWeight": 1
+									},
+									"cgf::TransformComponent": {
+										"disabledDomains": [
+											"Server"
+										]
+									}
+								},
+								"flags": [
+									"SelfInactive"
+								],
+								"name": "hangEffect",
+								"uuid": "1bb1bd8e-5964-4236-be0d-be77abc5df3d"
+							}
+						],
+						"components": {
+							"cgf::TransformComponent": {
+								"disabledDomains": [
+									"Server"
+								]
+							},
+							"script::HangEffectsOwner": {
+								"disabledDomains": [
+									"Server"
+								]
+							}
+						},
+						"name": "hangEffectOwner",
+						"uuid": "3efef4ab-13d7-4c5a-b27f-3da718316a25"
+					}
+				],
+				"components": {
+					"cgf::TransformComponent": {
+						"disabledDomains": [
+							"Server"
+						],
+						"position/x": 0.0059433,
+						"position/y": -0.046225
+					}
+				},
+				"name": "Transform",
+				"uuid": "76593be1-cf73-43a2-88a0-ac2343ad2da1"
+			}
+		],
+		"components": {
+			"cgf::TransformComponent": {
+				"disabledDomains": [
+					"Server"
+				]
+			}
+		},
+		"uuid": "00000000-0000-0000-0000-000000000000"
+	},
+	"version": 5,
+	"versionModules": {}
+}

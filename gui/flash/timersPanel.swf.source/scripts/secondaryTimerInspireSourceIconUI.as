@@ -2,7 +2,7 @@ package
 {
    import flash.display.BitmapData;
    
-   [Embed(source="/_assets/11_secondaryTimerInspireSourceIconUI.png")]
+   [Embed(source="/_assets/13_secondaryTimerInspireSourceIconUI.png")]
    public dynamic class secondaryTimerInspireSourceIconUI extends BitmapData
    {
       

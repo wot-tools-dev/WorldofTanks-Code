@@ -2,7 +2,7 @@ package
 {
    import net.wg.gui.components.tooltips.inblocks.blocks.TextBetweenLineBlock;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol356")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol360")]
    public dynamic class TextBetweenLineBlockUI extends TextBetweenLineBlock
    {
       

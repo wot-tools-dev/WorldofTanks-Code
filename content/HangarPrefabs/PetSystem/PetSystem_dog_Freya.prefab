@@ -1,0 +1,160 @@
+{
+	"__type__": "cgf::PrefabResource::RawData",
+	"objects": {
+		"children": [
+			{
+				"children": [
+					{
+						"children": [
+							{
+								"components": {
+									"BW::CameraCollideComponent": {
+										"distance": 2,
+										"stopAnimator": false
+									},
+									"BW::Colliders": {
+										"colliders": [
+											{
+												"__ctype__": "BW::BoxColliderDesc",
+												"__cvalue__": {
+													"transform": "((    0.01,       0,       0,       0), (       0,    0.01,       0,       0), (       0,       0,    0.01,       0), (       0,    0.02,       0,       1))"
+												}
+											}
+										]
+									},
+									"BW::DynamicModel": {
+										"modelName": "content/Hangars/CharacterAnimations/Pet_system/normal/lod0/Dog_Husky_Collar_01.model"
+									},
+									"cgf::TransformComponent": {
+										"position/x": 0.014,
+										"position/y": 0.011,
+										"position/z": 0.0030031,
+										"rotation/x": -1.334e-08,
+										"rotation/y": -90,
+										"rotation/z": -180,
+										"scale/x": 1.05,
+										"scale/y": 1.08,
+										"scale/z": 1
+									},
+									"script::HighlightComponent": {
+										"color/x": 0.9451,
+										"color/y": 0.56078,
+										"color/z": 0.26274,
+										"groupName": "Dog"
+									},
+									"script::SelectionComponent": {}
+								},
+								"name": "collar_shift",
+								"uuid": "73593a34-45f5-0e35-2279-e9b4bb1a9aa1"
+							}
+						],
+						"components": {
+							"BW::NodeFollowerComponent": {
+								"modelLink": "1bcea8b2-3d96-0931-1977-4f4bc2547f8d",
+								"nodeName": "Neck1_M"
+							},
+							"cgf::TransformComponent": {}
+						},
+						"name": "collar",
+						"uuid": "c452d10d-771a-032e-1636-7cb7f2d18627"
+					}
+				],
+				"components": {
+					"BW::Animator": {
+						"autoStart": false,
+						"disabledDomains": [
+							"Server"
+						],
+						"layers": [
+							{
+								"autoStart": true,
+								"clip": "<Default Clip>",
+								"graphicsPreset": "TYPE_NULL_SHADING",
+								"layerName": "Idle",
+								"lodScale": 1,
+								"path": "content/Hangars/CharacterAnimations/Pet_system/sequences/State_machines/D_Husky_idle_ssm.ssm",
+								"properties": {
+									"delay": "0",
+									"loop": true,
+									"loopCount": "-1",
+									"speed": 1
+								},
+								"weight": 1
+							}
+						]
+					},
+					"BW::CameraCollideComponent": {
+						"becomeTransparent": "1",
+						"disabledDomains": [
+							"Server"
+						],
+						"distance": 1,
+						"stopAnimator": "0"
+					},
+					"BW::Colliders": {
+						"colliders": [
+							{
+								"__ctype__": "BW::MeshColliderDesc",
+								"__cvalue__": {
+									"modelName": "content/Hangars/CharacterAnimations/Pet_system/normal/lod0/Dog_Shepherd_01_capsule.model",
+									"moduleName": "default"
+								}
+							}
+						],
+						"disabledDomains": [
+							"Server"
+						]
+					},
+					"BW::DynamicModel": {
+						"castShadows": true,
+						"decorType": "0",
+						"disabledDomains": [
+							"Server"
+						],
+						"isOverlayEnabled": "0",
+						"modelName": "content/Hangars/CharacterAnimations/Pet_system/normal/lod0/Dog_Husky_01.model"
+					},
+					"BW::VSEComponent": {
+						"autoStart": true,
+						"path": "vscript/plans/pet/Dog_1.xml"
+					},
+					"cgf::TransformComponent": {
+						"scale/x": 0.95,
+						"scale/y": 0.95,
+						"scale/z": 0.95
+					},
+					"script::HighlightComponent": {
+						"color": {
+							"w": 1,
+							"x": 0.9451,
+							"y": 0.56078,
+							"z": 0.26274
+						},
+						"colorIndex": "4",
+						"disabledDomains": [
+							"Server"
+						],
+						"drawerMode": "0",
+						"groupName": "Dog",
+						"overridenHighlightModel": "ffffffff-ffff-ffff-ffff-ffffffffffff"
+					},
+					"script::SelectionComponent": {
+						"disabledDomains": [
+							"Server"
+						],
+						"highlight": "1"
+					}
+				},
+				"name": "Dog",
+				"uuid": "1bcea8b2-3d96-0931-1977-4f4bc2547f8d"
+			}
+		],
+		"components": {
+			"cgf::TransformComponent": {}
+		},
+		"name": "PetSystem_dog_Freya",
+		"uuid": "00000000-0000-0000-0000-000000000000"
+	},
+	"version": 5,
+	"versionModules": {}
+}

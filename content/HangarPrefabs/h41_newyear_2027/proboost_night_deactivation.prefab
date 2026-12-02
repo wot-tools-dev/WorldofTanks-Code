@@ -1,0 +1,411 @@
+{
+	"__type__": "cgf::PrefabResource::RawData",
+	"objects": {
+		"children": [
+			{
+				"children": [
+					{
+						"components": {
+							"BW::SpotLightComponent": {
+								"descriptor": {
+									"commonLightDesc": {
+										"castShadows": true,
+										"color": {
+											"a": 1,
+											"b": 0.40784,
+											"g": 0.62745,
+											"r": 1
+										},
+										"colorTemperature": 1000,
+										"cookieTexture": "content/LightMasks/CookieTextures/light_03.dds",
+										"decorType": 448,
+										"disableOnGenLights": true,
+										"drawType": "AUTO",
+										"innerRadius": 1,
+										"isScrollingTexture": "0",
+										"isVolumetric": false,
+										"lodShift": 90,
+										"multiplier": 358.1,
+										"outerRadius": 12.262,
+										"position": {
+											"x": 0,
+											"y": 0,
+											"z": 0
+										},
+										"scrollingDirection": {
+											"x": 1,
+											"y": 0
+										},
+										"scrollingSpeed": "1",
+										"shadowBias": 0.0001,
+										"shadowsQuality": "Medium",
+										"shadowsType": "Static",
+										"tilingFactor": {
+											"x": 1,
+											"y": 1
+										},
+										"useColorTemperature": false,
+										"volumetricIntensity": 0.3
+									},
+									"coneAngle": 80
+								},
+								"disabledDomains": [
+									"Server"
+								]
+							},
+							"cgf::TransformComponent": {
+								"rotation": {
+									"x": 90,
+									"y": 0,
+									"z": 0
+								}
+							}
+						},
+						"name": "Spot Light",
+						"uuid": "d439118f-0b44-475e-aecb-944f5f58bae3"
+					}
+				],
+				"components": {
+					"cgf::TransformComponent": {
+						"position": {
+							"x": 0,
+							"y": 10,
+							"z": 0
+						}
+					}
+				},
+				"name": "Lights",
+				"uuid": "359b09de-a8e7-4b0e-855c-0aca85344f31"
+			},
+			{
+				"components": {
+					"BW::Particle": {
+						"autoStart": true,
+						"disabledDomains": [
+							"Server"
+						],
+						"effect": "particles/New_Year/effects/ny27_wotp8_night.eff",
+						"emissionRate": 1,
+						"emissionSize": {
+							"x": 0,
+							"y": 0,
+							"z": 0
+						},
+						"epicenterOffset": {
+							"x": 0,
+							"y": 0,
+							"z": 0
+						},
+						"fps": 1,
+						"gravity": 1,
+						"opacity": 1,
+						"startSpeed": {
+							"x": 1,
+							"y": 1
+						},
+						"tintColor": {
+							"value": 4294967295
+						},
+						"windWeight": 1
+					},
+					"cgf::TransformComponent": {}
+				},
+				"name": "eff",
+				"uuid": "199e0163-9730-4d7f-a506-ae341b8f349b"
+			},
+			{
+				"components": {
+					"BW::DynamicModel": {
+						"castShadows": false,
+						"decorType": "0",
+						"disabledDomains": [
+							"Server"
+						],
+						"isOverlayEnabled": "0",
+						"modelName": "particles/content_deferred/GFX_models/New_Year/NY27_fake_light_wotp8.model"
+					},
+					"BW::ModelPropertyChanger": {
+						"disabledDomains": [
+							"Server"
+						]
+					},
+					"cgf::TransformComponent": {
+						"position": {
+							"x": 0,
+							"y": 1,
+							"z": 0
+						},
+						"scale": {
+							"x": 5,
+							"y": 2.7,
+							"z": 5
+						}
+					}
+				},
+				"name": "fake_light",
+				"uuid": "00404ca2-f56b-403d-aeaf-ab8fdd5e04e0"
+			},
+			{
+				"components": {
+					"BW::DynamicModel": {
+						"castShadows": false,
+						"modelName": "particles/content_deferred/GFX_models/New_Year/NY27_proboost.model"
+					},
+					"BW::ModelPropertyChanger": {},
+					"cgf::TransformComponent": {
+						"position/x": -0.172,
+						"position/y": 0.578,
+						"rotation/z": -90,
+						"scale/x": 2.9,
+						"scale/y": 2.5,
+						"scale/z": 2.5
+					}
+				},
+				"name": "glow_01",
+				"uuid": "0288ba9e-c7f6-42ea-b798-ff44f8c8bc1a"
+			},
+			{
+				"components": {
+					"BW::DynamicModel": {
+						"castShadows": false,
+						"modelName": "particles/content_deferred/GFX_models/New_Year/NY27_proboost.model"
+					},
+					"BW::ModelPropertyChanger": {},
+					"cgf::TransformComponent": {
+						"position/x": 0.172,
+						"position/y": 0.578,
+						"rotation/y": 180,
+						"rotation/z": -90,
+						"scale/x": 2.9,
+						"scale/y": 2.5,
+						"scale/z": 2.5
+					}
+				},
+				"name": "glow_02",
+				"uuid": "b92027fa-8606-45ec-a739-cf3172870e91"
+			}
+		],
+		"components": {
+			"BW::SequenceComponent": {
+				"activeLayer": 1,
+				"autoStart": true,
+				"layers": [
+					{
+						"alwaysEnabled": false,
+						"duration": 1,
+						"tracks": [
+							{
+								"endTime": 1,
+								"object": "d439118f-0b44-475e-aecb-944f5f58bae3",
+								"parameters": [
+									{
+										"component": "BW::SpotLightComponent",
+										"keys": [
+											{
+												"value": {
+													"__ctype__": "float",
+													"__cvalue__": 175
+												}
+											},
+											{
+												"time": 1,
+												"value": {
+													"__ctype__": "float",
+													"__cvalue__": 0
+												}
+											}
+										],
+										"property": [
+											{
+												"__ctype__": "std::string",
+												"__cvalue__": "descriptor"
+											},
+											{
+												"__ctype__": "std::string",
+												"__cvalue__": "commonLightDesc"
+											},
+											{
+												"__ctype__": "std::string",
+												"__cvalue__": "multiplier"
+											}
+										]
+									}
+								]
+							},
+							{
+								"endTime": 0.5,
+								"object": "00404ca2-f56b-403d-aeaf-ab8fdd5e04e0",
+								"parameters": [
+									{
+										"component": "BW::ModelPropertyChanger",
+										"keys": [
+											{
+												"value": {
+													"__ctype__": "float",
+													"__cvalue__": 0.78
+												}
+											},
+											{
+												"time": 0.5,
+												"value": {
+													"__ctype__": "float",
+													"__cvalue__": 0
+												}
+											}
+										],
+										"object": "00404ca2-f56b-403d-aeaf-ab8fdd5e04e0",
+										"property": [
+											{
+												"__ctype__": "std::string",
+												"__cvalue__": "properties"
+											},
+											{
+												"__ctype__": "std::string",
+												"__cvalue__": "m_cylinder"
+											},
+											{
+												"__ctype__": "std::string",
+												"__cvalue__": "Common Properties"
+											},
+											{
+												"__ctype__": "std::string",
+												"__cvalue__": "Deferred Multiplier"
+											},
+											{
+												"__ctype__": "std::string",
+												"__cvalue__": "value"
+											}
+										]
+									}
+								]
+							},
+							{
+								"endTime": 1,
+								"object": "199e0163-9730-4d7f-a506-ae341b8f349b",
+								"parameters": [
+									{
+										"component": "BW::Particle",
+										"keys": [
+											{
+												"value": {
+													"__ctype__": "float",
+													"__cvalue__": 0
+												}
+											}
+										],
+										"property": [
+											{
+												"__ctype__": "std::string",
+												"__cvalue__": "emissionRate"
+											}
+										]
+									}
+								]
+							},
+							{
+								"endTime": 1,
+								"object": "0288ba9e-c7f6-42ea-b798-ff44f8c8bc1a",
+								"parameters": [
+									{
+										"component": "BW::ModelPropertyChanger",
+										"keys": [
+											{
+												"value": {
+													"__ctype__": "float",
+													"__cvalue__": 3
+												}
+											},
+											{
+												"time": 0.99976,
+												"value": {
+													"__ctype__": "float",
+													"__cvalue__": 0
+												}
+											}
+										],
+										"object": "0288ba9e-c7f6-42ea-b798-ff44f8c8bc1a",
+										"property": [
+											{
+												"__ctype__": "std::string",
+												"__cvalue__": "properties"
+											},
+											{
+												"__ctype__": "std::string",
+												"__cvalue__": "s_lightrays"
+											},
+											{
+												"__ctype__": "std::string",
+												"__cvalue__": "Common Properties"
+											},
+											{
+												"__ctype__": "std::string",
+												"__cvalue__": "HDR Multiplier"
+											},
+											{
+												"__ctype__": "std::string",
+												"__cvalue__": "value"
+											}
+										]
+									}
+								]
+							},
+							{
+								"endTime": 1,
+								"object": "b92027fa-8606-45ec-a739-cf3172870e91",
+								"parameters": [
+									{
+										"component": "BW::ModelPropertyChanger",
+										"keys": [
+											{
+												"value": {
+													"__ctype__": "float",
+													"__cvalue__": 3
+												}
+											},
+											{
+												"time": 0.99945,
+												"value": {
+													"__ctype__": "float",
+													"__cvalue__": 0
+												}
+											}
+										],
+										"object": "b92027fa-8606-45ec-a739-cf3172870e91",
+										"property": [
+											{
+												"__ctype__": "std::string",
+												"__cvalue__": "properties"
+											},
+											{
+												"__ctype__": "std::string",
+												"__cvalue__": "s_lightrays"
+											},
+											{
+												"__ctype__": "std::string",
+												"__cvalue__": "Common Properties"
+											},
+											{
+												"__ctype__": "std::string",
+												"__cvalue__": "HDR Multiplier"
+											},
+											{
+												"__ctype__": "std::string",
+												"__cvalue__": "value"
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				],
+				"speed": "1"
+			},
+			"cgf::TransformComponent": {}
+		},
+		"name": "proboost_deactivation",
+		"uuid": "00000000-0000-0000-0000-000000000000"
+	},
+	"version": 5,
+	"versionModules": {}
+}

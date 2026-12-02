@@ -1,0 +1,105 @@
+{
+	"__type__": "cgf::PrefabResource::RawData",
+	"objects": {
+		"children": [
+			{
+				"components": {
+					"BW::Animator": {
+						"autoStart": true,
+						"disabledDomains": [
+							"Server"
+						],
+						"layers": [
+							{
+								"autoStart": false,
+								"clip": "<Default Clip>",
+								"graphicsPreset": "TYPE_NULL_SHADING",
+								"layerName": "0",
+								"lodScale": 1.0,
+								"path": "particles/eff_sequence/grinch/blizzard/226_gift_attack_blizzard_action.seq",
+								"properties": {
+									"delay": "0",
+									"loop": "0",
+									"loopCount": "1",
+									"speed": "1"
+								},
+								"weight": 1.0
+							}
+						]
+					},
+					"cgf::TransformComponent": {}
+				},
+				"flags": [
+					"SelfInactive"
+				],
+				"name": "visual",
+				"uuid": "a339cb0f-bd41-48d0-a6c0-ef7fba0f8be7"
+			},
+			{
+				"components": {
+					"BW::AreaTriggerComponent": {},
+					"BW::CylinderArea": {
+						"height": 30.0,
+						"radius": 30.0
+					},
+					"cgf::TransformComponent": {
+						"position": {
+							"x": 0.0,
+							"y": -14.0,
+							"z": 0.0
+						}
+					}
+				},
+				"name": "trigger_area",
+				"uuid": "336cd045-cb9a-40de-9ed5-966708233798"
+			}
+		],
+		"components": {
+			"BW::SequenceComponent": {
+				"activeLayer": 1,
+				"autoStart": true,
+				"layers": [
+					{
+						"alwaysEnabled": false,
+						"duration": 5.0,
+						"loop": false,
+						"pauseOnEnd": false,
+						"tracks": [
+							{
+								"endTime": 5.0,
+								"object": "a339cb0f-bd41-48d0-a6c0-ef7fba0f8be7",
+								"parameters": [],
+								"startTime": 0.0
+							}
+						]
+					}
+				]
+			},
+			"cgf::TransformComponent": {},
+			"cgf::network::NetworkComponent": {
+				"disabledDomains": [
+					"Editor"
+				]
+			},
+			"cgf::network::NetworkEntity": {
+				"disabledDomains": [
+					"Editor"
+				]
+			},
+			"cgf::network::NetworkTransformComponent": {
+				"detailed": false,
+				"disabledDomains": [
+					"Editor"
+				],
+				"filterType": "LINEAR_FILTER"
+			},
+			"script::GrinchFreezingTriggerComponent": {
+				"trigger": "336cd045-cb9a-40de-9ed5-966708233798"
+			}
+		},
+		"name": "blizzard",
+		"uuid": "00000000-0000-0000-0000-000000000000"
+	},
+	"version": 5,
+	"versionModules": {}
+}

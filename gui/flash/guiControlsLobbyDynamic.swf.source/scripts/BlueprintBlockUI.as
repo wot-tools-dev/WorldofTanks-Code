@@ -2,7 +2,7 @@ package
 {
    import net.wg.gui.components.tooltips.inblocks.blocks.BlueprintBlock;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol434")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol438")]
    public dynamic class BlueprintBlockUI extends BlueprintBlock
    {
       

@@ -2,7 +2,7 @@ package
 {
    import flash.display.Sprite;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol20")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol26")]
    public dynamic class IconSwitcherUI extends Sprite
    {
       

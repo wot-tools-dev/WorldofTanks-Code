@@ -2,7 +2,7 @@ package
 {
    import net.wg.gui.lobby.sessionStats.components.SessionStatsTankSmallName;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol321")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol325")]
    public dynamic class SessionStatsTankSmallNameUI extends SessionStatsTankSmallName
    {
       

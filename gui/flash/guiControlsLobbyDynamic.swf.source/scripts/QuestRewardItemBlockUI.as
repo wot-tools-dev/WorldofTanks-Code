@@ -2,7 +2,7 @@ package
 {
    import net.wg.gui.components.tooltips.inblocks.blocks.QuestRewardItemBlock;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol367")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol371")]
    public dynamic class QuestRewardItemBlockUI extends QuestRewardItemBlock
    {
       

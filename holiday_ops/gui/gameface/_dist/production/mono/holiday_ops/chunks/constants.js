@@ -1,0 +1,1 @@
+var a={size:"normal",fadeInAnimation:!1,hide:!1,maximumNumber:99},n=function(a){return a.China="CN",a}({}),r=function(a){return a.Default="default",a.Dark="dark",a}({});export{n,a as r,r as t};

@@ -1,0 +1,177 @@
+{
+	"__type__": "cgf::PrefabResource::RawData",
+	"objects": {
+		"children": [
+			{
+				"components": {
+					"BW::AreaTriggerComponent": {},
+					"BW::CylinderArea": {
+						"height": 50.0,
+						"radius": 50.0
+					},
+					"cgf::TransformComponent": {
+						"position": {
+							"x": 0.0,
+							"y": -25.0,
+							"z": 0.0
+						}
+					},
+					"script::PresentDeliveryAreaTriggerComponent": {
+						"trigger": "5428089f-ab50-4406-9dfc-8e839019d60d"
+					}
+				},
+				"name": "area",
+				"uuid": "5428089f-ab50-4406-9dfc-8e839019d60d"
+			},
+			{
+				"components": {
+					"BW::DynamicModel": {
+						"castShadows": true,
+						"disabledDomains": [
+							"Server"
+						],
+						"modelName": "particles/content_deferred/GFX_models/grinch/environment/model_grinch_base_blue.model"
+					},
+					"cgf::TransformComponent": {
+						"position": {
+							"x": -0.9576259851455688,
+							"y": 0.1776999980211258,
+							"z": -0.09469600021839142
+						},
+						"scale": {
+							"x": 145.53700256347656,
+							"y": 28.94879913330078,
+							"z": 145.53700256347656
+						}
+					}
+				},
+				"name": "visual_area",
+				"uuid": "6002b002-e0e7-4c52-ae93-5f65af69a469"
+			},
+			{
+				"components": {
+					"cgf::TransformComponent": {
+						"position": {
+							"x": 0.0,
+							"y": 5.0,
+							"z": 0.0
+						}
+					},
+					"script::GrinchHomebaseMarker": {
+						"disabledDomains": [
+							"Server",
+							"Editor"
+						]
+					}
+				},
+				"name": "marker",
+				"uuid": "2f4fe477-326f-4122-83e9-4ed7cacb660d"
+			}
+		],
+		"components": {
+			"BW::Colliders": {
+				"colliders": [
+					{
+						"__ctype__": "BW::SphereColliderDesc",
+						"__cvalue__": {
+							"transform": "((     104,       0,       0,       0), (       0,     104,       0,       0), (       0,       0,     104,       0), (       0,       0,       0,       1))"
+						}
+					}
+				],
+				"disabledDomains": [
+					"Client"
+				]
+			},
+			"BW::RigidBodyComponent": {
+				"bodiesFrictionFactor": 0.30000001192092896,
+				"centerOfMass": {
+					"x": 0.0,
+					"y": 0.0,
+					"z": 0.0
+				},
+				"collideWithBodies": false,
+				"collideWithBoundingBox": "0",
+				"collideWithDestructibles": false,
+				"collideWithOnlyLeavesTrees": false,
+				"collideWithSimulationObjects": true,
+				"collideWithStatics": false,
+				"collideWithTerrain": false,
+				"collideWithVehicles": false,
+				"destructiblesFrictionFactor": 1.0,
+				"disabledDomains": [
+					"Client"
+				],
+				"generateVelocities": false,
+				"inertiaFactors": {
+					"x": 1.0,
+					"y": 1.0,
+					"z": 1.0
+				},
+				"isTrigger": false,
+				"mass": 100.0,
+				"simulationObjectsFrictionFactor": 0.30000001192092896,
+				"state": "Dynamic",
+				"staticsFrictionFactor": 1.0,
+				"terrainFrictionFactor": 1.0,
+				"vehiclesFrictionFactors": 0.30000001192092896
+			},
+			"cgf::TransformComponent": {},
+			"cgf::network::NetworkComponent": {
+				"disabledDomains": [
+					"Editor"
+				]
+			},
+			"cgf::network::NetworkEntity": {
+				"disabledDomains": [
+					"Editor"
+				]
+			},
+			"cgf::network::NetworkTransformComponent": {
+				"detailed": false,
+				"disabledDomains": [
+					"Editor"
+				],
+				"filterType": "NO_SYNC"
+			},
+			"script::GrinchHealingBaseComponent": {
+				"trigger": "5428089f-ab50-4406-9dfc-8e839019d60d"
+			},
+			"script::GrinchMinimapMarker": {
+				"areaRadius": "0",
+				"container": "flags",
+				"disabledDomains": [
+					"Server",
+					"Editor"
+				],
+				"disappearanceRadius": "1",
+				"offset": {
+					"x": 0.0,
+					"y": 0.0,
+					"z": 0.0
+				},
+				"onlyTranslation": "0",
+				"reverseDisappearing": "0",
+				"symbol": "homebase_1",
+				"type": "static"
+			},
+			"script::GrinchTeamComponent": {
+				"team": "1"
+			},
+			"script::HomebaseComponent": {
+				"team": "1"
+			},
+			"script::PresentSunflowerHolder": {
+				"count": "60",
+				"radius": "40"
+			},
+			"cgf::network::ReplicableComponent": {}
+		},
+		"flags": [
+			"Static"
+		],
+		"name": "homebase_cyan",
+		"uuid": "00000000-0000-0000-0000-000000000000"
+	},
+	"version": 5,
+	"versionModules": {}
+}

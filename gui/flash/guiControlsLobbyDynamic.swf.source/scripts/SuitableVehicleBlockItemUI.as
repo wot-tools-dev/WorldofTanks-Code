@@ -2,7 +2,7 @@ package
 {
    import net.wg.gui.components.tooltips.SuitableVehicleBlockItem;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol311")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol315")]
    public dynamic class SuitableVehicleBlockItemUI extends SuitableVehicleBlockItem
    {
       

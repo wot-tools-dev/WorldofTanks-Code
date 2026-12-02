@@ -2,7 +2,7 @@ package
 {
    import net.wg.gui.components.tooltips.inblocks.blocks.OptDeviceSlotBlock;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol414")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol418")]
    public dynamic class OptDeviceSlotBlockUI extends OptDeviceSlotBlock
    {
       

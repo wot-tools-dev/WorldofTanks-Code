@@ -1,0 +1,73 @@
+{
+	"__type__": "cgf::PrefabResource::RawData",
+	"objects": {
+		"children": [
+			{
+				"components": {
+					"BW::AreaTriggerComponent": {},
+					"BW::CylinderArea": {
+						"height": 20.0,
+						"radius": 15.0
+					},
+					"BW::RemoveGoDelayedComponent": {
+						"delay": 0.5
+					},
+					"cgf::TransformComponent": {
+						"position": {
+							"x": 0.0,
+							"y": -5.0,
+							"z": 0.0
+						}
+					},
+					"script::GrinchTeamComponent": {
+						"team": "3"
+					}
+				},
+				"name": "area",
+				"uuid": "17ef4deb-24cc-4f34-a2e1-8986da1405b7"
+			},
+			{
+				"components": {
+					"cgf::TransformComponent/position/y": -1.0
+				},
+				"name": "missile_explosion_nuke.prefab",
+				"prefab": "content/CGFPrefabs/grinch/abilities/missile_explosion_nuke.prefab",
+				"uuid": "34f9de74-c240-4010-ace4-795771aeb0e9"
+			}
+		],
+		"components": {
+			"BW::RemoveGoDelayedComponent": {
+				"delay": 3.0
+			},
+			"cgf::TransformComponent": {},
+			"cgf::network::NetworkComponent": {
+				"disabledDomains": [
+					"Editor"
+				]
+			},
+			"cgf::network::NetworkEntity": {
+				"disabledDomains": [
+					"Editor"
+				]
+			},
+			"cgf::network::NetworkTransformComponent": {
+				"detailed": false,
+				"disabledDomains": [
+					"Editor"
+				],
+				"filterType": "NO_SYNC"
+			},
+			"script::ExplosionAreaTriggerComponent": {
+				"maxDamage": "1000",
+				"maxDamageRange": "4",
+				"minDamage": "500",
+				"ownerID": "0",
+				"trigger": "17ef4deb-24cc-4f34-a2e1-8986da1405b7"
+			}
+		},
+		"name": "missile_damage_area",
+		"uuid": "00000000-0000-0000-0000-000000000000"
+	},
+	"version": 5,
+	"versionModules": {}
+}

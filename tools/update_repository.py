@@ -70,6 +70,9 @@ XML_UNPACK_EXCLUSIONS = {
     "story_mode/vscript/plans/SCC_GrafZeppelin_client.xml",
 }
 PACKED_XML_HEADER = b"EN\xa1\x62"
+XML_DISALLOWED_CONTROLS = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f]")
+XML_CHECK_BATCH_SIZE = 128
+XML_CHECK_WORKERS = 4
 XML_RETRY_BATCH_SIZE = 5000
 XML_RETRY_FILES_PER_DIRECTORY = 100
 PROTECTED_ROOTS = {
@@ -632,7 +635,10 @@ def is_packed_xml(path: Path) -> bool:
 
 
 def is_readable_xml(path: Path) -> bool:
-    data = path.read_bytes()
+    return is_readable_xml_data(path.read_bytes())
+
+
+def is_readable_xml_data(data: bytes) -> bool:
     if data.startswith((b"\xff\xfe", b"\xfe\xff")):
         encoding = "utf-16"
     elif data.startswith(b"\xef\xbb\xbf"):
@@ -648,10 +654,7 @@ def is_readable_xml(path: Path) -> bool:
         return False
     # BigWorld section names need not be legal XML names, so a strict XML
     # parser cannot validate every otherwise readable PjOrion output.
-    return text.lstrip().startswith("<") and not any(
-        ord(character) < 32 and character not in "\t\r\n"
-        for character in text
-    )
+    return text.lstrip().startswith("<") and XML_DISALLOWED_CONTROLS.search(text) is None
 
 
 def xml_input_hashes(stage: Path) -> dict[str, str]:
@@ -713,22 +716,52 @@ def reuse_xml_outputs(
     return reused
 
 
+def find_packed_xml_outputs(stage: Path, inputs: dict[str, str]) -> list[str]:
+    relatives = sorted(inputs)
+
+    def check_batch(start: int) -> list[str]:
+        packed = []
+        for relative in relatives[start:start + XML_CHECK_BATCH_SIZE]:
+            if relative in XML_UNPACK_EXCLUSIONS:
+                continue
+            path = stage.joinpath(*safe_member_path(relative).parts)
+            try:
+                with path.open("rb") as stream:
+                    header = stream.read(4)
+                    if header == PACKED_XML_HEADER:
+                        packed.append(relative)
+                        continue
+                    data = header + stream.read()
+            except OSError as exc:
+                if not path.is_file():
+                    raise UpdateError("XML unpacker removed a resource: %s" % relative) from exc
+                raise
+            if not is_readable_xml_data(data):
+                raise UpdateError("XML output is not readable; staging was not applied: %s" % relative)
+        return packed
+
+    pending = []
+    progress = Progress("Checking XML unpacker output", len(relatives))
+    starts = range(0, len(relatives), XML_CHECK_BATCH_SIZE)
+    if len(starts) <= 1:
+        if starts:
+            pending = check_batch(0)
+    else:
+        pool = ThreadPoolExecutor(max_workers=min(XML_CHECK_WORKERS, len(starts)))
+        try:
+            # Keep retries and errors in path order while workers read disjoint batches.
+            for index, packed in enumerate(pool.map(check_batch, starts), 1):
+                pending.extend(packed)
+                progress.update(min(index * XML_CHECK_BATCH_SIZE, len(relatives)))
+        finally:
+            pool.shutdown(cancel_futures=True)
+    progress.update(len(inputs), finished=True)
+    return pending
+
+
 def finish_xml_outputs(stage: Path, inputs: dict[str, str], undec: Path | None) -> None:
     """Retry silently skipped packed resources in bounded, isolated batches."""
-    pending = []
-    progress = Progress("Checking XML unpacker output", len(inputs))
-    for completed, relative in enumerate(sorted(inputs)):
-        progress.update(completed)
-        if relative in XML_UNPACK_EXCLUSIONS:
-            continue
-        path = stage.joinpath(*safe_member_path(relative).parts)
-        if not path.is_file():
-            raise UpdateError("XML unpacker removed a resource: %s" % relative)
-        if is_packed_xml(path):
-            pending.append(relative)
-        elif not is_readable_xml(path):
-            raise UpdateError("XML output is not readable; staging was not applied: %s" % relative)
-    progress.update(len(inputs), finished=True)
+    pending = find_packed_xml_outputs(stage, inputs)
     workspace = stage.parent / ".packed-xml-retry"
     if pending and workspace.exists():
         raise UpdateError("Packed XML retry path already exists: %s" % workspace)

@@ -2,7 +2,7 @@ package
 {
    import net.wg.gui.components.tooltips.finstats.HeadBlock;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol487")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol491")]
    public dynamic class TooltipFinalStatsHeadBlockUI extends HeadBlock
    {
       

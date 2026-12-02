@@ -1,0 +1,210 @@
+{
+	"__type__": "cgf::PrefabResource::RawData",
+	"objects": {
+		"children": [
+			{
+				"components": {
+					"BW::DynamicModel": {
+						"castShadows": false,
+						"decorType": "0",
+						"disabledDomains": [
+							"Server"
+						],
+						"modelName": "particles/content_deferred/GFX_models/grinch/environment/normal/lod0/Jumper_Light_1.model"
+					},
+					"cgf::TransformComponent": {
+						"position": {
+							"x": 0.06210330128669739,
+							"y": 0.3934290111064911,
+							"z": 0.0015563999768346548
+						},
+						"scale": {
+							"x": 8.917750358581543,
+							"y": 43.3849983215332,
+							"z": 9.035869598388672
+						}
+					}
+				},
+				"flags": [
+					"Static"
+				],
+				"name": "fake_light",
+				"uuid": "36c3e0ac-a3dc-4e9f-926c-25d097c511d4"
+			},
+			{
+				"components": {
+					"BW::Colliders": {
+						"colliders": [
+							{
+								"__ctype__": "BW::MeshColliderDesc",
+								"__cvalue__": {
+									"modelName": "content/Environment/hd_env_UNI_235_JumpPad/normal/lod0/hd_env_UNI_235_JumpPad_01.model",
+									"moduleName": "default"
+								}
+							}
+						]
+					},
+					"BW::DynamicModel": {
+						"castShadows": true,
+						"decorType": "0",
+						"disabledDomains": [
+							"Server"
+						],
+						"modelName": "content/Environment/hd_env_UNI_235_JumpPad/normal/lod0/hd_env_UNI_235_JumpPad_01.model"
+					},
+					"BW::StaticObstacleComponent": {
+						"disabledDomains": [
+							"Client"
+						],
+						"spawnResolveType": "PUSH_OUT"
+					},
+					"cgf::TransformComponent": {},
+					"script::ShootingObstacle": {
+						"colliders": "412129f7-2b48-4341-8453-91e401cf7335",
+						"disabledDomains": [
+							"Client"
+						],
+						"receiver": "00000000-0000-0000-0000-000000000000"
+					}
+				},
+				"flags": [
+					"Static"
+				],
+				"name": "model_jump_pad",
+				"uuid": "412129f7-2b48-4341-8453-91e401cf7335"
+			},
+			{
+				"components": {
+					"BW::Animator": {
+						"autoStart": false,
+						"disabledDomains": [
+							"Server"
+						],
+						"layers": [
+							{
+								"autoStart": true,
+								"clip": "<Default Clip>",
+								"graphicsPreset": "TYPE_NULL_SHADING",
+								"layerName": "0",
+								"lodScale": 1.0,
+								"path": "particles/content_deferred/GFX_models/grinch/scenary/anim_jumppad.fbx",
+								"properties": {
+									"delay": "0",
+									"loop": "1",
+									"loopCount": "-1",
+									"speed": "2"
+								},
+								"weight": 1.0
+							}
+						]
+					},
+					"BW::DynamicModel": {
+						"castShadows": true,
+						"decorType": "0",
+						"disabledDomains": [
+							"Server"
+						],
+						"modelName": "particles/content_deferred/GFX_models/grinch/scenary/anim_jumppad.model"
+					},
+					"cgf::TransformComponent": {}
+				},
+				"flags": [
+					"Static"
+				],
+				"name": "papers_model",
+				"uuid": "164000f4-dfa4-4c96-882a-1e6cf95b7e37"
+			},
+			{
+				"components": {
+					"BW::Particle": {
+						"autoStart": true,
+						"disabledDomains": [
+							"Server"
+						],
+						"effect": "particles/environment/winter_raid_26/map/jumper_platform.eff",
+						"emissionRate": 1.0,
+						"emissionSize": {
+							"x": 0.0,
+							"y": 0.0,
+							"z": 0.0
+						},
+						"epicenterOffset": {
+							"x": 0.0,
+							"y": 0.0,
+							"z": 0.0
+						},
+						"fps": 1.0,
+						"gravity": 1.0,
+						"opacity": 1.0,
+						"startSpeed": {
+							"x": 1.0,
+							"y": 1.0
+						},
+						"tintColor": {
+							"value": 4294967295
+						},
+						"windWeight": 1.0
+					},
+					"cgf::TransformComponent": {}
+				},
+				"flags": [
+					"Static"
+				],
+				"name": "effect",
+				"uuid": "15d1f6b9-5e90-4f94-86a5-51641414cbc3"
+			}
+		],
+		"components": {
+			"BW::AreaTriggerComponent": {},
+			"BW::SequenceComponent": {
+				"activeLayer": 1,
+				"autoStart": true,
+				"layers": [
+					{
+						"alwaysEnabled": true,
+						"duration": 2.0,
+						"loop": true,
+						"pauseOnEnd": true,
+						"tracks": []
+					}
+				],
+				"speed": "1"
+			},
+			"BW::SquareArea": {
+				"maxBound": {
+					"x": 6.0,
+					"y": 8.0,
+					"z": 6.0
+				},
+				"minBound": {
+					"x": -6.0,
+					"y": -2.0,
+					"z": -6.0
+				}
+			},
+			"BW::VSEComponent": {
+				"autoStart": true,
+				"disabledDomains": [
+					"Client",
+					"Editor"
+				],
+				"path": "grinch/vscript/plans/grinch_impulse_trigger.xml"
+			},
+			"BW::VSEParameterComponent": {
+				"disabledDomains": [
+					"Client",
+					"Editor"
+				],
+				"value": "15"
+			},
+			"cgf::TransformComponent": {}
+		},
+		"flags": [
+			"Static"
+		],
+		"name": "jumppoint_1",
+		"uuid": "00000000-0000-0000-0000-000000000000"
+	},
+	"version": 5,
+	"versionModules": {}
+}

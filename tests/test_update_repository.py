@@ -640,6 +640,24 @@ VALUE = 1
                 }, None)
             unpack.assert_not_called()
 
+    def test_parallel_xml_checks_reject_missing_and_unreadable_outputs_before_retry(self):
+        with tempfile.TemporaryDirectory(dir=MODULE_PATH.parents[1]) as folder:
+            stage = Path(folder)
+            inputs = dict.fromkeys(("c-missing.xml", "b-invalid.xml", "a-packed.model"), "digest")
+            (stage / "a-packed.model").write_bytes(update_repository.PACKED_XML_HEADER)
+            invalid = stage / "b-invalid.xml"
+            invalid.write_bytes(b"<root>\r\n\t\x00</root>")
+            with (
+                mock.patch.object(update_repository, "XML_CHECK_BATCH_SIZE", 1),
+                mock.patch.object(update_repository, "run_pjorion") as unpack,
+            ):
+                with self.assertRaisesRegex(update_repository.UpdateError, r"not readable.*b-invalid\.xml"):
+                    update_repository.finish_xml_outputs(stage, inputs, None)
+                invalid.write_bytes(b"<root>\r\n\t</root>")
+                with self.assertRaisesRegex(update_repository.UpdateError, r"removed a resource.*c-missing\.xml"):
+                    update_repository.finish_xml_outputs(stage, inputs, None)
+                unpack.assert_not_called()
+
     def test_reused_xml_is_hidden_from_unpacker_and_restored_after_failure(self):
         with tempfile.TemporaryDirectory(dir=Path(__file__).resolve().parents[1]) as folder:
             root = Path(folder)

@@ -50,7 +50,7 @@ from gui.impl import backport
 from gui.impl.backport import getNiceNumberFormat, getShortDateTimeFormat
 from gui.impl.gen import R
 from gui.impl.lobby.winback.winback_helpers import getDiscountFromBlueprint, getDiscountFromGoody, getLevelFromSelectableToken
-from gui.impl.lobby.premacc.premacc_helpers import getDeltaTimeHelper
+from gui.impl.lobby.currency_reserves.helpers import getDeltaTimeHelper
 from gui.mapbox.mapbox_helpers import formatMapboxRewards
 from gui.prb_control.formatters import getPrebattleFullDescription
 from gui.prestige.prestige_helpers import getCurrentGrade, hasVehiclePrestige, mapGradeIDToUI, needShowPrestigeMilestonesRewardWindow, needShowPrestigeRewardWindow, prestigePointsToXP
@@ -95,6 +95,7 @@ from messenger.formatters import NCContextItemFormatter, TimeFormatter
 from messenger.formatters.service_channel_helpers import EOL, MessageData, extractLockedStyle, getCustomizationItem, getCustomizationItemData, getRewardsForQuests, mergeRewards, parseTokenBonusCount, popCollectionEntitlements
 from messenger.proto.bw.wrappers import ServiceChannelMessage
 from nations import NAMES
+from piggy_bank_common.settings_constants import CREDITS_VALUE_KEY, FREE_XP_VALUE_KEY, GOLD_VALUE_KEY
 from skeletons.gui.battle_matters import IBattleMattersController
 from skeletons.gui.customization import ICustomizationService
 from helpers.rest_bonus import getRestBonusData
@@ -1201,7 +1202,9 @@ class CurrencyUpdateFormatter(ServiceChannelFormatter):
      2524: R.strings.messenger.serviceChannelMessages.currencyUpdate.battlepass()}
     _DEFAULT_TITLE = R.strings.messenger.serviceChannelMessages.currencyUpdate.financial_transaction()
     __FREE_XP_ICON = u'freeXPSmallIcon'
-    __CURRENCY_ICONS = {CURRENCIES_CONSTANTS.FREE_XP: __FREE_XP_ICON}
+    __WDR_COIN_ICON = u'wdrcoinIcon'
+    __CURRENCY_ICONS = {CURRENCIES_CONSTANTS.FREE_XP: __FREE_XP_ICON,
+     CURRENCIES_CONSTANTS.WDR_COIN: __WDR_COIN_ICON}
     _CURRENCY_TO_STYLE = {CURRENCIES_CONSTANTS.FREE_XP: text_styles.expText,
      CurrencyBP.TALER.value: text_styles.bptaler}
 
@@ -4222,29 +4225,23 @@ class ProgressiveRewardFormatter(WaitItemsSyncFormatter):
 
 
 class PiggyBankSmashedFormatter(ServiceChannelFormatter):
-    _piggyBankTemplate = u'PiggyBankSmashedMessage'
-    _goldReserveTemplate = u'GoldReserveSmashedMessage'
-    _currenciesTemplate = u'CurrenciesReservesSmashedMessage'
+    _template = u'CurrencyReservesOpenedMessage'
+    _ROWS = ((CREDITS_VALUE_KEY, u'currencyReserveCredits', backport.getIntegralFormat), (GOLD_VALUE_KEY, u'currencyReserveGold', backport.getGoldFormat), (FREE_XP_VALUE_KEY, u'currencyReserveFreeXP', backport.getIntegralFormat))
 
     def format(self, message, *args):
         if not message.data:
             return []
-        credits_ = message.data.get(u'credits')
-        gold = message.data.get(u'gold')
-        if credits_ and not gold:
-            ctx = {u'credits': backport.getIntegralFormat(credits_)}
-            formatted = g_settings.msgTemplates.format(self._piggyBankTemplate, ctx)
-            return [MessageData(formatted, self._getGuiSettings(message, self._piggyBankTemplate))]
-        if gold and not credits_:
-            ctx = {u'gold': backport.getGoldFormat(gold)}
-            formatted = g_settings.msgTemplates.format(self._goldReserveTemplate, ctx)
-            return [MessageData(formatted, self._getGuiSettings(message, self._goldReserveTemplate))]
-        if gold and credits_:
-            ctx = {u'credits': backport.getIntegralFormat(credits_),
-             u'gold': backport.getGoldFormat(gold)}
-            formatted = g_settings.msgTemplates.format(self._currenciesTemplate, ctx)
-            return [MessageData(formatted, self._getGuiSettings(message, self._currenciesTemplate))]
-        return []
+        rows = []
+        for key, rowTemplate, formatValue in self._ROWS:
+            amount = message.data.get(key)
+            if not amount:
+                continue
+            rows.append(g_settings.htmlTemplates.format(rowTemplate, {key: formatValue(amount)}))
+
+        if not rows:
+            return []
+        formatted = g_settings.msgTemplates.format(self._template, {u'rows': u''.join(rows)})
+        return [MessageData(formatted, self._getGuiSettings(message, self._template))]
 
 
 class BlackMapRemovedFormatter(ServiceChannelFormatter):
@@ -6179,3 +6176,13 @@ class PiggyBankCreditsFullFormatter(ServiceChannelFormatter):
         timeLeft = getTillTimeByResource(getDeltaTimeHelper(config, message.data), self.__TIME_LEFT)
         formatted = g_settings.msgTemplates.format(self.__TEMPLATE, ctx={u'timeValue': timeLeft})
         return [MessageData(formatted, self._getGuiSettings(message, self.__TEMPLATE))]
+
+
+class FreeXPReserveSwitchFormatter(ServiceChannelFormatter):
+
+    def format(self, template, *args):
+        if template:
+            formatted = g_settings.msgTemplates.format(template)
+            return [MessageData(formatted, self._getGuiSettings(None, template))]
+        else:
+            return []

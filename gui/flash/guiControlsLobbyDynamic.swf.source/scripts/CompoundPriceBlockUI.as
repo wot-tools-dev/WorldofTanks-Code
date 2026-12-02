@@ -2,7 +2,7 @@ package
 {
    import net.wg.gui.components.tooltips.inblocks.blocks.CompoundPriceBlock;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol432")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol436")]
    public dynamic class CompoundPriceBlockUI extends CompoundPriceBlock
    {
       

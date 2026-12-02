@@ -2,7 +2,7 @@ package
 {
    import net.wg.gui.battle.views.destroyTimers.SecondaryTimer;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol766")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol772")]
    public dynamic class secondaryTimerUI extends SecondaryTimer
    {
       

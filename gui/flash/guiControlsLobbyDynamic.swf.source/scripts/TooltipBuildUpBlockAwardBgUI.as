@@ -2,7 +2,7 @@ package
 {
    import net.wg.gui.components.tooltips.inblocks.blocks.BuildUpBlock;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol304")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol308")]
    public dynamic class TooltipBuildUpBlockAwardBgUI extends BuildUpBlock
    {
       

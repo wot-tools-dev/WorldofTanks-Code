@@ -1,0 +1,53 @@
+{
+	"__type__": "cgf::PrefabResource::RawData",
+	"objects": {
+		"children": [
+			{
+				"components": {
+					"BW::Animator": {
+						"autoStart": true,
+						"disabledDomains": [
+							"Server"
+						],
+						"layers": [
+							{
+								"autoStart": true,
+								"clip": "<Default Clip>",
+								"graphicsPreset": "TYPE_NULL_SHADING",
+								"layerName": "0",
+								"lodScale": 1.0,
+								"path": "particles/eff_sequence/grinch/healing/226_gift_attack_healing_cross_01_idle.seq",
+								"properties": {
+									"delay": "0",
+									"loop": "1",
+									"loopCount": "-1",
+									"speed": "1"
+								},
+								"weight": 1.0
+							}
+						]
+					},
+					"cgf::TransformComponent": {}
+				},
+				"name": "visual",
+				"uuid": "b33f4eb1-24c7-4a06-b8b4-82db3f654d38"
+			}
+		],
+		"components": {
+			"cgf::TransformComponent": {},
+			"script::VehicleSound": {
+				"conditions": "player_team_only",
+				"disabledDomains": [
+					"Server"
+				],
+				"onEnterSound": "ev_grinch_gameplay_ability_healer",
+				"onExitSound": "ev_grinch_gameplay_ability_healer_stop",
+				"soundObjectName": "chassis"
+			}
+		},
+		"name": "healer_cross",
+		"uuid": "00000000-0000-0000-0000-000000000000"
+	},
+	"version": 5,
+	"versionModules": {}
+}

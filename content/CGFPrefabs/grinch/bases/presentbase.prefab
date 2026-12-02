@@ -1,0 +1,97 @@
+{
+	"__type__": "cgf::PrefabResource::RawData",
+	"objects": {
+		"children": [
+			{
+				"components": {
+					"cgf::TransformComponent": {
+						"position": {
+							"x": 0.0,
+							"y": 50.0,
+							"z": 0.0
+						}
+					},
+					"script::GrinchHomebaseMarker": {
+						"disabledDomains": [
+							"Server",
+							"Editor"
+						]
+					}
+				},
+				"name": "marker",
+				"uuid": "cdb3331a-37d8-4eff-a1af-6e9f696500cc"
+			},
+			{
+				"components": {
+					"BW::AreaTriggerComponent": {},
+					"BW::CylinderArea": {
+						"height": 50.0,
+						"radius": 150.0
+					},
+					"cgf::TransformComponent": {
+						"position": {
+							"x": 0.0,
+							"y": -25.0,
+							"z": 0.0
+						}
+					},
+					"script::PresentDeliveryAreaTriggerComponent": {
+						"trigger": "89812d21-caf6-486a-9f75-48d891f54c13"
+					}
+				},
+				"name": "area",
+				"uuid": "89812d21-caf6-486a-9f75-48d891f54c13"
+			}
+		],
+		"components": {
+			"cgf::TransformComponent": {},
+			"cgf::network::NetworkComponent": {
+				"disabledDomains": [
+					"Editor"
+				]
+			},
+			"cgf::network::NetworkEntity": {
+				"disabledDomains": [
+					"Editor"
+				]
+			},
+			"cgf::network::NetworkTransformComponent": {
+				"detailed": false,
+				"disabledDomains": [
+					"Editor"
+				],
+				"filterType": "NO_SYNC"
+			},
+			"script::GrinchMinimapMarker": {
+				"areaRadius": "0",
+				"container": "flags",
+				"disabledDomains": [
+					"Server",
+					"Editor"
+				],
+				"disappearanceRadius": "1",
+				"offset": {
+					"x": 0.0,
+					"y": 0.0,
+					"z": 0.0
+				},
+				"onlyTranslation": "0",
+				"reverseDisappearing": "0",
+				"symbol": "presentbase",
+				"type": "static"
+			},
+			"script::GrinchSnowstormTarget": {},
+			"script::HomebaseComponent": {
+				"team": "4"
+			},
+			"cgf::network::ReplicableComponent": {}
+		},
+		"flags": [
+			"Static"
+		],
+		"name": "presentbase",
+		"uuid": "00000000-0000-0000-0000-000000000000"
+	},
+	"version": 5,
+	"versionModules": {}
+}

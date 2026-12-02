@@ -1,0 +1,130 @@
+{
+	"__type__": "cgf::PrefabResource::RawData",
+	"objects": {
+		"children": [
+			{
+				"components": {
+					"BW::AreaTriggerComponent": {
+						"disabledDomains": [
+							"Server"
+						]
+					},
+					"BW::CylinderArea": {
+						"disabledDomains": [
+							"Server"
+						],
+						"height": 100.0,
+						"radius": 150.0
+					},
+					"cgf::TransformComponent": {
+						"position": {
+							"x": 0.0,
+							"y": -50.0,
+							"z": 0.0
+						}
+					},
+					"script::GrinchSnowstormTriggerComponent": {
+						"disabledDomains": [
+							"Server"
+						],
+						"trigger": "0c51f59e-aea8-318a-9b41-06f95bf42723"
+					}
+				},
+				"name": "Area",
+				"uuid": "0c51f59e-aea8-318a-9b41-06f95bf42723"
+			},
+			{
+				"components": {
+					"BW::Animator": {
+						"autoStart": true,
+						"disabledDomains": [
+							"Server"
+						],
+						"layers": [
+							{
+								"autoStart": false,
+								"clip": "<Default Clip>",
+								"graphicsPreset": "TYPE_NULL_SHADING",
+								"layerName": "0",
+								"lodScale": 1.0,
+								"path": "particles/eff_sequence/grinch/snowstorm/226_gift_attacks_snowstorm_hint.seq",
+								"properties": {
+									"delay": "0",
+									"loop": "0",
+									"loopCount": "1",
+									"speed": "1"
+								},
+								"weight": 1.0
+							}
+						]
+					},
+					"cgf::TransformComponent": {}
+				},
+				"name": "sequence",
+				"uuid": "3e14128a-70af-45cf-ab5f-e6c27a32e59a"
+			}
+		],
+		"components": {
+			"BW::SequenceComponent": {
+				"activeLayer": 1,
+				"autoStart": false,
+				"layers": [
+					{
+						"alwaysEnabled": false,
+						"duration": 14.229999542236328,
+						"loop": false,
+						"pauseOnEnd": true,
+						"tracks": [
+							{
+								"endTime": 14.229999542236328,
+								"object": "3e14128a-70af-45cf-ab5f-e6c27a32e59a",
+								"parameters": [],
+								"startTime": 0.0
+							}
+						]
+					}
+				],
+				"speed": "1"
+			},
+			"cgf::TransformComponent": {},
+			"cgf::network::NetworkComponent": {
+				"disabledDomains": [
+					"Editor"
+				]
+			},
+			"cgf::network::NetworkEntity": {
+				"disabledDomains": [
+					"Editor"
+				]
+			},
+			"cgf::network::NetworkTransformComponent": {
+				"detailed": false,
+				"disabledDomains": [
+					"Editor"
+				],
+				"filterType": "NO_SYNC"
+			},
+			"script::GrinchMinimapMarker": {
+				"areaRadius": "0",
+				"container": "icons",
+				"disabledDomains": [
+					"Server",
+					"Editor"
+				],
+				"disappearanceRadius": "1",
+				"offset": {
+					"x": 0.0,
+					"y": 0.0,
+					"z": 0.0
+				},
+				"onlyTranslation": "0",
+				"reverseDisappearing": "0",
+				"type": "dynamic"
+			}
+		},
+		"name": "snowstorm_hint",
+		"uuid": "00000000-0000-0000-0000-000000000000"
+	},
+	"version": 5,
+	"versionModules": {}
+}

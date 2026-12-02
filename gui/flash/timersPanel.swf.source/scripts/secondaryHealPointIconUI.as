@@ -2,7 +2,7 @@ package
 {
    import flash.display.BitmapData;
    
-   [Embed(source="/_assets/12_secondaryHealPointIconUI.png")]
+   [Embed(source="/_assets/14_secondaryHealPointIconUI.png")]
    public dynamic class secondaryHealPointIconUI extends BitmapData
    {
       

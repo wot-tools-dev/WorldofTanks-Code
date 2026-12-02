@@ -1,0 +1,162 @@
+{
+	"__type__": "cgf::PrefabResource::RawData",
+	"objects": {
+		"children": [
+			{
+				"children": [
+					{
+						"components": {
+							"BW::Sound3DComponent": {
+								"AutoStart": false,
+								"Event name": "hangar_newyear_tv_on",
+								"Fade time": 0.0,
+								"Fade type": 4,
+								"Object name": "hangar_newyear_tv_on",
+								"Volume": 1.0,
+								"disabledDomains": [
+									"Server"
+								]
+							},
+							"cgf::TransformComponent": {}
+						},
+						"name": "NY27_TV_on_sfx",
+						"uuid": "551c3aef-7660-4066-88ca-6259c4e57647"
+					},
+					{
+						"components": {
+							"BW::Sound3DComponent": {
+								"AutoStart": false,
+								"Event name": "hangar_newyear_tv_off",
+								"Fade time": 0.0,
+								"Fade type": 4,
+								"Object name": "hangar_newyear_tv_off",
+								"Volume": 1.0,
+								"disabledDomains": [
+									"Server"
+								]
+							},
+							"cgf::TransformComponent": {}
+						},
+						"name": "NY27_TV_off_sfx",
+						"uuid": "9d108706-072b-4c8c-9849-7b2ae962251c"
+					}
+				],
+				"components": {
+					"BW::Animator": {
+						"autoStart": false,
+						"disabledDomains": [
+							"Server"
+						],
+						"layers": [
+							{
+								"autoStart": false,
+								"clip": "<Default Clip>",
+								"graphicsPreset": "TYPE_NULL_SHADING",
+								"layerName": "ON",
+								"lodScale": 1,
+								"path": "particles/New_Year/sequences/NY27_TV_ON.seq",
+								"properties": {
+									"delay": "0",
+									"loop": "0",
+									"loopCount": "-1",
+									"speed": "1"
+								},
+								"weight": 1
+							},
+							{
+								"autoStart": false,
+								"clip": "<Default Clip>",
+								"graphicsPreset": "TYPE_NULL_SHADING",
+								"layerName": "TV",
+								"lodScale": 1,
+								"path": "particles/New_Year/sequences/NY27_TV.seq",
+								"properties": {
+									"delay": "0",
+									"loop": "0",
+									"loopCount": "-1",
+									"speed": "1"
+								},
+								"weight": 1
+							},
+							{
+								"autoStart": false,
+								"clip": "<Default Clip>",
+								"graphicsPreset": "TYPE_NULL_SHADING",
+								"layerName": "OFF",
+								"lodScale": 1,
+								"path": "particles/New_Year/sequences/NY27_TV_OFF.seq",
+								"properties": {
+									"delay": "0",
+									"loop": "0",
+									"loopCount": "-1",
+									"speed": "1"
+								},
+								"weight": 1
+							}
+						]
+					},
+					"BW::Colliders": {
+						"colliders": [
+							{
+								"__ctype__": "BW::MeshColliderDesc",
+								"__cvalue__": {
+									"modelName": "content/Hangars/hangar_NewYear/Guests_Customization/Celebrity/Room/h41_NY27_ElectricalEequip/normal/lod0/h41_NY27_ElectricalEequip_01.model",
+									"moduleName": "default"
+								}
+							}
+						],
+						"disabledDomains": [
+							"Server"
+						]
+					},
+					"BW::DynamicModel": {
+						"castShadows": true,
+						"disabledDomains": [
+							"All"
+						],
+						"modelName": "content/Hangars/hangar_NewYear/Guests_Customization/Celebrity/Room/h41_NY27_ElectricalEequip/normal/lod0/h41_NY27_ElectricalEequip_01.model"
+					},
+					"BW::VSEComponent": {
+						"autoStart": true,
+						"disabledDomains": [
+							"Server",
+							"Editor"
+						],
+						"path": "holiday_ops/vscript/plans/holiday_ops/TV.xml"
+					},
+					"cgf::TransformComponent": {
+						"position/z": -0.030442
+					},
+					"script::SelectionComponent": {
+						"disabledDomains": [
+							"Server"
+						],
+						"highlight": "0"
+					}
+				},
+				"name": "TV",
+				"uuid": "74a1d54e-3a03-47fe-8730-4cd25610017c"
+			},
+			{
+				"components": {
+					"BW::DynamicModel": {
+						"disabledDomains": [
+							"Editor"
+						],
+						"modelName": "content/Hangars/hangar_NewYear/Guests_Customization/Celebrity/Room/h41_NY27_ElectricalEequip/normal/lod0/h41_NY27_ElectricalEequip_01.model"
+					},
+					"cgf::TransformComponent": {}
+				},
+				"name": "Game Object",
+				"uuid": "d43db0aa-3b03-4c9e-aefd-5906424e9c78"
+			}
+		],
+		"components": {
+			"cgf::TransformComponent": {}
+		},
+		"name": "NY27_TV",
+		"uuid": "00000000-0000-0000-0000-000000000000"
+	},
+	"version": 5,
+	"versionModules": {}
+}

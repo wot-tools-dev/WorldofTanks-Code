@@ -1,0 +1,221 @@
+{
+	"__type__": "cgf::PrefabResource::RawData",
+	"objects": {
+		"children": [
+			{
+				"children": [
+					{
+						"components": {
+							"BW::DynamicModel": {
+								"castShadows": false,
+								"disabledDomains": [],
+								"modelName": "vehicles/british/GB120_Concept_No_5/_skins/GB120_Concept_No_5_HO26_3Dst/normal/lod0/Hull_rearlights.model"
+							},
+							"BW::DynamicSelectableRegion": {},
+							"BW::ModelPropertyChanger": {},
+							"cgf::TransformComponent": {}
+						},
+						"name": "Rearlights",
+						"uuid": "ffba3c75-a015-4895-a9de-589ccfafdddc"
+					}
+				],
+				"components": {
+					"BW::NodeFollowerComponent": {
+						"modelLink": "00000000-0000-0000-0000-000000000000",
+						"nodeName": "HP_GB120_Attachment_Hull"
+					},
+					"BW::SlotMarkerComponent": {
+						"slotName": "hull"
+					},
+					"BW::SequenceComponent": {
+						"activeLayer": 1,
+						"autoStart": true,
+						"layers": [
+							{
+								"duration": 1,
+								"tracks": [
+									{
+										"endTime": 1,
+										"object": "ffba3c75-a015-4895-a9de-589ccfafdddc",
+										"parameters": [
+											{
+												"component": "BW::ModelPropertyChanger",
+												"keys": [
+													{
+														"value": {
+															"__ctype__": "float",
+															"__cvalue__": 0
+														}
+													},
+													{
+														"time": 1,
+														"value": {
+															"__ctype__": "float",
+															"__cvalue__": 0
+														}
+													}
+												],
+												"object": "ffba3c75-a015-4895-a9de-589ccfafdddc",
+												"property": [
+													{
+														"__ctype__": "std::string",
+														"__cvalue__": "properties"
+													},
+													{
+														"__ctype__": "std::string",
+														"__cvalue__": "tank_lights"
+													},
+													{
+														"__ctype__": "std::string",
+														"__cvalue__": "Common Properties"
+													},
+													{
+														"__ctype__": "std::string",
+														"__cvalue__": "g_heatEmissionCoefficient"
+													},
+													{
+														"__ctype__": "std::string",
+														"__cvalue__": "value"
+													}
+												]
+											},
+											{
+												"component": "BW::ModelPropertyChanger",
+												"keys": [
+													{
+														"value": {
+															"__ctype__": "float",
+															"__cvalue__": 0.1
+														}
+													},
+													{
+														"time": 1,
+														"value": {
+															"__ctype__": "float",
+															"__cvalue__": 0.1
+														}
+													}
+												],
+												"object": "ffba3c75-a015-4895-a9de-589ccfafdddc",
+												"property": [
+													{
+														"__ctype__": "std::string",
+														"__cvalue__": "properties"
+													},
+													{
+														"__ctype__": "std::string",
+														"__cvalue__": "tank_lights"
+													},
+													{
+														"__ctype__": "std::string",
+														"__cvalue__": "Common Properties"
+													},
+													{
+														"__ctype__": "std::string",
+														"__cvalue__": "g_heatPercentage"
+													},
+													{
+														"__ctype__": "std::string",
+														"__cvalue__": "value"
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					"cgf::TransformComponent": {
+						"position/y": 3
+					}
+				},
+				"name": "Hull",
+				"uuid": "8b995bab-d147-4285-b250-88ba7fb64d53"
+			},
+			{
+				"children": [
+					{
+						"components": {
+							"BW::DynamicModel": {
+								"castShadows": false,
+								"modelName": "particles/Tank/customization/GB120_Concept_No_5_HO26_3Dst/Hull_headlights.model"
+							},
+							"cgf::TransformComponent": {
+								"position/y": 0,
+								"position/z": 0.005,
+								"scale/x": 1,
+								"scale/y": 1,
+								"scale/z": 1
+							}
+						},
+						"name": "Headlights_front",
+						"uuid": "774cdbc4-ad22-4d3c-8ccb-937b515935c4"
+					},
+					{
+						"components": {
+							"BW::DynamicModel": {
+								"modelName": "particles/Tank/customization/GB120_Concept_No_5_HO26_3Dst/GB120_Concept_No_5_HO26_3Dst_volume_headlights.model"
+							},
+							"cgf::TransformComponent": {
+								"position/x": 1.2259,
+								"position/y": 0.45,
+								"position/z": 2.12,
+								"rotation/x": -89.972,
+								"scale/x": 1,
+								"scale/y": 0.9,
+								"scale/z": 0.6
+							}
+						},
+						"name": "Rays_left",
+						"uuid": "7be4340c-d5f2-4a89-becc-297e5483efc3"
+					},
+					{
+						"components": {
+							"BW::DynamicModel": {
+								"modelName": "particles/Tank/customization/GB120_Concept_No_5_HO26_3Dst/GB120_Concept_No_5_HO26_3Dst_volume_headlights.model"
+							},
+							"cgf::TransformComponent": {
+								"position/x": -1.203,
+								"position/y": 0.45,
+								"position/z": 2.12,
+								"rotation/x": -89.972,
+								"scale/x": 1,
+								"scale/y": 0.9,
+								"scale/z": 0.6
+							}
+						},
+						"name": "Rays_right",
+						"uuid": "a8c54fcb-2e2a-4915-9a5b-592ab0be544d"
+					}
+				],
+				"components": {
+					"BW::NodeFollowerComponent": {
+						"modelLink": "00000000-0000-0000-0000-000000000000",
+						"nodeName": "HP_GB120_Attachment_Hull"
+					},
+					"cgf::TransformComponent": {}
+				},
+				"name": "Headlights",
+				"uuid": "ef37a730-d0cd-4dbf-9d91-5e9adb64749b"
+			}
+		],
+		"components": {
+			"BW::DynamicModel": {
+				"castShadows": false,
+				"decorType": "0",
+				"disabledDomains": [
+					"Client",
+					"Server"
+				],
+				"isOverlayEnabled": "0",
+				"modelName": "vehicles/british/GB120_Concept_No_5/_skins/GB120_Concept_No_5_HO26_3Dst/normal/lod0/Hull.model"
+			},
+			"cgf::TransformComponent": {}
+		},
+		"name": "GB120_Concept_No_5_HO26_3Dst_hangar",
+		"uuid": "00000000-0000-0000-0000-000000000000"
+	},
+	"version": 5,
+	"versionModules": {}
+}

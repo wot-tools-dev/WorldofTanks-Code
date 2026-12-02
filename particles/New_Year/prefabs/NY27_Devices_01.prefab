@@ -1,0 +1,227 @@
+{
+	"__type__": "cgf::PrefabResource::RawData",
+	"objects": {
+		"children": [
+			{
+				"children": [
+					{
+						"components": {
+							"BW::DynamicModel": {
+								"modelName": "content/Hangars/hangar_NewYear/Guests_Customization/Celebrity/Room/h41_NY27_Devices/normal/lod0/h41_NY27_Devices_01.model"
+							},
+							"cgf::TransformComponent": {
+								"rotation/y": -27.772,
+								"scale/x": 1.7,
+								"scale/y": 1.7,
+								"scale/z": 1.7
+							}
+						},
+						"name": "h41_NY27_Devices_01",
+						"uuid": "2139cc5c-6014-4f40-8d1e-d1720eef1167"
+					},
+					{
+						"components": {
+							"BW::DynamicModel": {
+								"castShadows": false,
+								"modelName": "particles/content_deferred/GFX_models/New_Year/green_spot.model"
+							},
+							"BW::ModelPropertyChanger": {},
+							"cgf::TransformComponent": {
+								"position/x": 0.072851,
+								"position/y": 0.026245,
+								"position/z": -0.085743,
+								"rotation/y": -42.486,
+								"scale/x": 0.015,
+								"scale/y": 0.015,
+								"scale/z": 0.015
+							}
+						},
+						"flags": [
+							"SelfInactive"
+						],
+						"name": "glow",
+						"uuid": "d95035c2-bd55-44e1-979b-21aad2649402"
+					},
+					{
+						"components": {
+							"BW::DynamicModel": {
+								"castShadows": false,
+								"modelName": "particles/content_deferred/GFX_models/New_Year/red_spot.model"
+							},
+							"cgf::TransformComponent": {
+								"position/x": 0.072851,
+								"position/y": 0.026245,
+								"position/z": -0.085743,
+								"rotation/y": -42.486,
+								"scale/x": 0.017,
+								"scale/y": 0.017,
+								"scale/z": 0.017
+							}
+						},
+						"flags": [
+							"SelfInactive"
+						],
+						"name": "glow_on_click",
+						"uuid": "4ab90ceb-a72a-4b39-b2ca-bd13fa285ad7"
+					},
+					{
+						"components": {
+							"BW::Sound3DComponent": {
+								"AutoStart": false,
+								"Event name": "hangar_newyear_radio",
+								"Object name": "hangar_newyear_radio",
+								"disabledDomains": [
+									"Server"
+								]
+							},
+							"cgf::TransformComponent": {}
+						},
+						"name": "NY27_Devices_01_sfx",
+						"uuid": "64dfadc9-122d-48a1-9472-a73bf99b73b3"
+					}
+				],
+				"components": {
+					"BW::Colliders": {
+						"colliders": [
+							{
+								"__ctype__": "BW::BoxColliderDesc",
+								"__cvalue__": {
+									"offset": "((    0.43,       0,       0,       0), (       0,    0.16,       0,       0), (       0,       0,    0.42,       0), (       0,   0.077,       0,       1))",
+									"size": "((    0.43,       0,       0,       0), (       0,    0.16,       0,       0), (       0,       0,    0.42,       0), (       0,   0.077,       0,       1))",
+									"transform": "((    0.43,       0,       0,       0), (       0,    0.16,       0,       0), (       0,       0,    0.42,       0), (       0,   0.077,       0,       1))",
+									"visible": true
+								}
+							}
+						],
+						"disabledDomains": [
+							"Server"
+						]
+					},
+					"BW::SequenceComponent": {
+						"autoStart": true,
+						"layers": [
+							{
+								"alwaysEnabled": false,
+								"duration": 1,
+								"loop": true,
+								"tracks": [
+									{
+										"endTime": 1,
+										"object": "d95035c2-bd55-44e1-979b-21aad2649402",
+										"parameters": [
+											{
+												"component": "BW::ModelPropertyChanger",
+												"keys": [
+													{
+														"type": "Hermite",
+														"value": {
+															"__ctype__": "BW::Vector4",
+															"__cvalue__": {}
+														}
+													},
+													{
+														"time": 0.24462,
+														"type": "Hermite",
+														"value": {
+															"__ctype__": "BW::Vector4",
+															"__cvalue__": {}
+														}
+													},
+													{
+														"time": 0.475,
+														"type": "Hermite",
+														"value": {
+															"__ctype__": "BW::Vector4",
+															"__cvalue__": {}
+														}
+													},
+													{
+														"time": 0.48897,
+														"type": "Hermite",
+														"value": {
+															"__ctype__": "BW::Vector4",
+															"__cvalue__": {}
+														}
+													},
+													{
+														"time": 0.49859,
+														"type": "Hermite",
+														"value": {
+															"__ctype__": "BW::Vector4",
+															"__cvalue__": {
+																"w": 0,
+																"x": 70,
+																"y": 0,
+																"z": 0
+															}
+														}
+													},
+													{
+														"time": 0.99899,
+														"type": "Hermite",
+														"value": {
+															"__ctype__": "BW::Vector4",
+															"__cvalue__": {
+																"w": 0,
+																"x": 70,
+																"y": 0,
+																"z": 0
+															}
+														}
+													}
+												],
+												"object": "d95035c2-bd55-44e1-979b-21aad2649402",
+												"property": [
+													{
+														"__ctype__": "std::string",
+														"__cvalue__": "properties"
+													},
+													{
+														"__ctype__": "std::string",
+														"__cvalue__": "lambert2"
+													},
+													{
+														"__ctype__": "std::string",
+														"__cvalue__": "Common Properties"
+													},
+													{
+														"__ctype__": "std::string",
+														"__cvalue__": "Deferred Multiplier"
+													},
+													{
+														"__ctype__": "std::string",
+														"__cvalue__": "value"
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					"BW::VSEComponent": {
+						"autoStart": true,
+						"path": "holiday_ops/vscript/plans/holiday_ops/Modem.xml"
+					},
+					"cgf::TransformComponent": {},
+					"script::SelectionComponent": {
+						"disabledDomains": [
+							"Server"
+						],
+						"highlight": "0"
+					}
+				},
+				"name": "Models",
+				"uuid": "a3aa6e66-b084-40c6-9a7d-a738d77e8b74"
+			}
+		],
+		"components": {
+			"cgf::TransformComponent": {}
+		},
+		"name": "NY27_Devices_01",
+		"uuid": "00000000-0000-0000-0000-000000000000"
+	},
+	"version": 5,
+	"versionModules": {}
+}

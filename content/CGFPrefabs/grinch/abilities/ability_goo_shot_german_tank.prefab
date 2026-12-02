@@ -1,0 +1,248 @@
+{
+	"__type__": "cgf::PrefabResource::RawData",
+	"objects": {
+		"children": [
+			{
+				"components": {
+					"BW::DynamicModel": {
+						"castShadows": true,
+						"disabledDomains": [
+							"Client",
+							"Server"
+						],
+						"modelName": "grinch/vehicles/german/G89_Leopard1_grinch_improved/normal/lod0/Hull.model"
+					},
+					"BW::NodeFollowerComponent": {
+						"disabledDomains": [
+							"Client",
+							"Server"
+						],
+						"modelLink": "abb55d3c-7a94-4b9f-bf28-85cf43003bf5",
+						"nodeName": "V"
+					},
+					"cgf::TransformComponent": {
+						"position": {
+							"x": 0.0,
+							"y": 0.8848339915275574,
+							"z": 0.0
+						}
+					}
+				},
+				"name": "hull",
+				"uuid": "7574ebbc-6d65-4ad8-b0e4-c00ff7ed3a73"
+			},
+			{
+				"components": {
+					"BW::Particle": {
+						"autoStart": true,
+						"disabledDomains": [
+							"Server"
+						],
+						"effect": "particles/Environment/winter_raid_26/abilities/ability_dart_splash.eff",
+						"emissionRate": 1.0,
+						"emissionSize": {
+							"x": 0.0,
+							"y": 0.0,
+							"z": 0.0
+						},
+						"epicenterOffset": {
+							"x": 0.0,
+							"y": 0.0,
+							"z": 0.0
+						},
+						"fps": 1.0,
+						"gravity": 1.0,
+						"opacity": 1.0,
+						"startSpeed": {
+							"x": 1.0,
+							"y": 1.0
+						},
+						"tintColor": {
+							"value": 4294967295
+						},
+						"windWeight": 1.0
+					},
+					"cgf::TransformComponent": {
+						"position": {
+							"x": 3.051759995287284e-05,
+							"y": 1.5265799760818481,
+							"z": 0.6818770170211792
+						},
+						"rotation": {
+							"x": -0.0,
+							"y": -90.00020599365234,
+							"z": 0.0
+						}
+					}
+				},
+				"name": "Hit_Effect",
+				"uuid": "ab8be906-f1cb-435d-b6a8-27629f2e4716"
+			},
+			{
+				"components": {
+					"BW::ComponentsVisibilityController": {
+						"castShadows": "0",
+						"visibleInArcadeMode": "1",
+						"visibleInArtyMode": "1",
+						"visibleInDeathFreeCamMode": "1",
+						"visibleInDualGunMode": "1",
+						"visibleInKillCamMode": "1",
+						"visibleInLookAtKillerMode": "1",
+						"visibleInMapCaseArcadeEpicMinefieldMode": "1",
+						"visibleInMapCaseArcadeMode": "1",
+						"visibleInMapCaseMode": "0",
+						"visibleInPostmortemMode": "1",
+						"visibleInRespawnDeathMode": "1",
+						"visibleInSmEntityViewMode": "1",
+						"visibleInSmStrategicMode": "1",
+						"visibleInSniperMode": "0",
+						"visibleInStrategicMode": "1",
+						"visibleInTwinGunMode": "0"
+					},
+					"BW::DynamicModel": {
+						"castShadows": false,
+						"disabledDomains": [
+							"Server"
+						],
+						"modelName": "particles/content_deferred/GFX_models/grinch/dart_ability/normal/lod0/dart_hull_ger.model"
+					},
+					"BW::ModelPropertyChanger": {
+						"disabledDomains": [
+							"Server"
+						]
+					},
+					"cgf::TransformComponent": {}
+				},
+				"name": "glue_hull",
+				"uuid": "a0123fdd-7123-4866-b8a0-dc1cf535637e"
+			},
+			{
+				"components": {
+					"BW::DynamicModel": {
+						"castShadows": true,
+						"disabledDomains": [
+							"Client",
+							"Server"
+						],
+						"modelName": "grinch/vehicles/german/G89_Leopard1_grinch_improved/normal/lod0/Chassis.model"
+					},
+					"cgf::TransformComponent": {}
+				},
+				"name": "chassis",
+				"uuid": "abb55d3c-7a94-4b9f-bf28-85cf43003bf5"
+			}
+		],
+		"components": {
+			"BW::SequenceComponent": {
+				"activeLayer": 1,
+				"autoStart": true,
+				"layers": [
+					{
+						"alwaysEnabled": false,
+						"duration": 0.5,
+						"loop": false,
+						"pauseOnEnd": true,
+						"tracks": [
+							{
+								"endTime": 10.0,
+								"object": "a0123fdd-7123-4866-b8a0-dc1cf535637e",
+								"parameters": [
+									{
+										"component": "BW::ModelPropertyChanger",
+										"keys": [
+											{
+												"tangents": {
+													"left": {
+														"x": 1.5707999467849731,
+														"y": 1.5707999467849731,
+														"z": 1.5707999467849731
+													},
+													"right": {
+														"x": 1.5707999467849731,
+														"y": 1.5707999467849731,
+														"z": 1.5707999467849731
+													}
+												},
+												"time": 0.0,
+												"type": "Linear",
+												"value": {
+													"__ctype__": "float",
+													"__cvalue__": 0.0
+												}
+											},
+											{
+												"tangents": {
+													"left": {
+														"x": 1.5707999467849731,
+														"y": 1.5707999467849731,
+														"z": 1.5707999467849731
+													},
+													"right": {
+														"x": 1.5707999467849731,
+														"y": 1.5707999467849731,
+														"z": 1.5707999467849731
+													}
+												},
+												"time": 0.5,
+												"type": "Linear",
+												"value": {
+													"__ctype__": "float",
+													"__cvalue__": 100.0
+												}
+											}
+										],
+										"property": [
+											{
+												"__ctype__": "std::string",
+												"__cvalue__": "properties"
+											},
+											{
+												"__ctype__": "std::string",
+												"__cvalue__": "glue_mesh_mat"
+											},
+											{
+												"__ctype__": "std::string",
+												"__cvalue__": "Common Properties"
+											},
+											{
+												"__ctype__": "std::string",
+												"__cvalue__": "g_ditherCoeff"
+											},
+											{
+												"__ctype__": "std::string",
+												"__cvalue__": "value"
+											}
+										]
+									}
+								],
+								"startTime": 0.0
+							}
+						]
+					}
+				]
+			},
+			"BW::Sound3DComponent": {
+				"AutoStart": true,
+				"Event name": "ev_grinch_gameplay_ability_dart_glue",
+				"Fade time": 0.0,
+				"Fade type": 4,
+				"Object name": "grinch_gameplay_ability_dart_glue",
+				"Volume": 1.0,
+				"disabledDomains": [
+					"Server"
+				]
+			},
+			"cgf::TransformComponent": {},
+			"script::GrinchDartStunMarker": {
+				"disabledDomains": [
+					"Server",
+					"Editor"
+				]
+			}
+		},
+		"name": "German_Tank",
+		"uuid": "00000000-0000-0000-0000-000000000000"
+	},
+	"version": 5,
+	"versionModules": {}
+}

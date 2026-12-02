@@ -196,6 +196,11 @@ package net.wg.last_stand.gui.battle.views.postmortemPanel
          this.mouseIcon.visible = param1;
          invalidate(INVALID_POSTMORTEM_STATE);
       }
+      
+      override protected function disableAnonymizerToolTip() : void
+      {
+         _userName.showAnonymizerToolTip = false;
+      }
    }
 }
 

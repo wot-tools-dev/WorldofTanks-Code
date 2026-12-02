@@ -2,7 +2,7 @@ package
 {
    import net.wg.gui.lobby.sessionStats.components.SessionStatsTankInfoBackground;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol327")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol331")]
    public dynamic class BackroundUI extends SessionStatsTankInfoBackground
    {
       

@@ -1,0 +1,448 @@
+{
+	"__type__": "cgf::PrefabResource::RawData",
+	"objects": {
+		"children": [
+			{
+				"children": [
+					{
+						"components": {
+							"BW::DynamicModel": {
+								"castShadows": false,
+								"modelName": "particles/Tank/customization/J40_Type_71_HO26_3Dst/hull_rearlights.model"
+							},
+							"cgf::TransformComponent": {
+								"rotation/y": -180
+							}
+						},
+						"name": "Break_lights",
+						"uuid": "2892d6b8-845e-4257-9685-c61c3ba17160"
+					},
+					{
+						"components": {
+							"BW::DynamicModel": {
+								"castShadows": false,
+								"modelName": "particles/Tank/customization/J40_Type_71_HO26_3Dst/hull_headlights.model"
+							},
+							"cgf::TransformComponent": {
+								"rotation/y": -180
+							}
+						},
+						"name": "Headlights",
+						"uuid": "c3e3569c-6b81-4e1d-a8b8-6affaf2dd1f7"
+					},
+					{
+						"children": [
+							{
+								"components": {
+									"BW::DynamicModel": {
+										"castShadows": false,
+										"modelName": "particles/Tank/customization/J40_Type_71_HO26_3Dst/J40_volume_headlights.model"
+									},
+									"cgf::TransformComponent": {
+										"position/x": -1.3624,
+										"position/y": 0.37421,
+										"position/z": 2.6073,
+										"rotation/x": -89.972,
+										"scale/x": 0.6713,
+										"scale/y": 0.5,
+										"scale/z": 0.34495
+									}
+								},
+								"name": "Beam_left",
+								"uuid": "c135e031-45e6-4a28-a339-04647622438e"
+							},
+							{
+								"components": {
+									"BW::DynamicModel": {
+										"castShadows": false,
+										"modelName": "particles/Tank/customization/J40_Type_71_HO26_3Dst/J40_volume_headlights.model"
+									},
+									"cgf::TransformComponent": {
+										"position/x": 1.335,
+										"position/y": 0.38243,
+										"position/z": 2.5494,
+										"rotation/x": -9.9898,
+										"rotation/y": -89.996,
+										"rotation/z": 89.97,
+										"scale/x": 0.21942,
+										"scale/y": 0.5,
+										"scale/z": 0.6251
+									}
+								},
+								"name": "Beam_right",
+								"uuid": "cd590316-23e5-463b-8652-0497ff3758f3"
+							}
+						],
+						"components": {
+							"cgf::TransformComponent": {}
+						},
+						"name": "Beams",
+						"uuid": "2f6dcf83-368c-428a-9956-5113133c1d85"
+					}
+				],
+				"components": {
+					"BW::NodeFollowerComponent": {
+						"modelLink": "00000000-0000-0000-0000-000000000000",
+						"nodeName": "HP_J40_Attachment_Hull"
+					},
+					"cgf::TransformComponent": {}
+				},
+				"name": "Hull",
+				"uuid": "ad766be5-812b-414e-872f-86c248d9d4ee"
+			},
+			{
+				"children": [
+					{
+						"components": {
+							"BW::DynamicModel": {
+								"castShadows": false,
+								"modelName": "particles/Tank/customization/J40_Type_71_HO26_3Dst/Turret_screen.model"
+							},
+							"BW::ModelPropertyChanger": {},
+							"cgf::TransformComponent": {
+								"position/y": 0.008,
+								"position/z": -0.02
+							}
+						},
+						"name": "Screen",
+						"uuid": "55fccbf5-2d5a-47e5-abbf-1d5df8abcb59"
+					}
+				],
+				"components": {
+					"BW::DynamicModel": {
+						"disabledDomains": [
+							"Client"
+						],
+						"modelName": "vehicles/japan/J40_Type_71/_skins/J40_Type_71_HO26_3Dst/normal/lod0/Turret_01.model"
+					},
+					"BW::NodeFollowerComponent": {
+						"modelLink": "00000000-0000-0000-0000-000000000000",
+						"nodeName": "HP_J40_Attachment_Turret_01"
+					},
+					"BW::SequenceComponent": {
+						"activeLayer": 1,
+						"autoStart": true,
+						"layers": [
+							{
+								"duration": 5,
+								"loop": true,
+								"tracks": [
+									{
+										"endTime": 5,
+										"object": "55fccbf5-2d5a-47e5-abbf-1d5df8abcb59",
+										"parameters": [
+											{
+												"component": "BW::ModelPropertyChanger",
+												"keys": [
+													{
+														"type": "Hermite",
+														"value": {
+															"__ctype__": "BW::Vector2",
+															"__cvalue__": {
+																"x": 0,
+																"y": 0
+															}
+														}
+													},
+													{
+														"time": 5,
+														"type": "Hermite",
+														"value": {
+															"__ctype__": "BW::Vector2",
+															"__cvalue__": {
+																"x": 0,
+																"y": 0
+															}
+														}
+													}
+												],
+												"object": "55fccbf5-2d5a-47e5-abbf-1d5df8abcb59",
+												"property": [
+													{
+														"__ctype__": "std::string",
+														"__cvalue__": "properties"
+													},
+													{
+														"__ctype__": "std::string",
+														"__cvalue__": "mt_screen"
+													},
+													{
+														"__ctype__": "std::string",
+														"__cvalue__": "Common Properties"
+													},
+													{
+														"__ctype__": "std::string",
+														"__cvalue__": "Diffuse UV Speed"
+													},
+													{
+														"__ctype__": "std::string",
+														"__cvalue__": "value"
+													}
+												]
+											},
+											{
+												"component": "BW::ModelPropertyChanger",
+												"keys": [
+													{
+														"type": "Linear",
+														"value": {
+															"__ctype__": "BW::Vector2",
+															"__cvalue__": {}
+														}
+													},
+													{
+														"time": 2.7983,
+														"type": "Hermite",
+														"value": {
+															"__ctype__": "BW::Vector2",
+															"__cvalue__": {
+																"x": 0.0,
+																"y": 0.0
+															}
+														}
+													},
+													{
+														"time": 2.8601,
+														"type": "Hermite",
+														"value": {
+															"__ctype__": "BW::Vector2",
+															"__cvalue__": {
+																"x": 0.01,
+																"y": 0.0
+															}
+														}
+													},
+													{
+														"tangents": {
+															"left": {
+																"x": 1.5708,
+																"y": 1.5708,
+																"z": 1.5708
+															},
+															"right": {
+																"x": 1.5708,
+																"y": 1.5708,
+																"z": 1.5708
+															}
+														},
+														"time": 2.9046,
+														"type": "Hermite",
+														"value": {
+															"__ctype__": "BW::Vector2",
+															"__cvalue__": {
+																"x": -0.01,
+																"y": 0.0
+															}
+														}
+													},
+													{
+														"time": 2.9489,
+														"type": "Hermite",
+														"value": {
+															"__ctype__": "BW::Vector2",
+															"__cvalue__": {
+																"x": 0.0,
+																"y": 0.0
+															}
+														}
+													},
+													{
+														"tangents": {
+															"left": {
+																"x": 1.5708,
+																"y": 1.5708,
+																"z": 1.5708
+															},
+															"right": {
+																"x": 1.5708,
+																"y": 1.5708,
+																"z": 1.5708
+															}
+														},
+														"time": 2.9947,
+														"type": "Hermite",
+														"value": {
+															"__ctype__": "BW::Vector2",
+															"__cvalue__": {
+																"x": 0.0,
+																"y": 0.0
+															}
+														}
+													},
+													{
+														"time": 3.0234,
+														"type": "Hermite",
+														"value": {
+															"__ctype__": "BW::Vector2",
+															"__cvalue__": {
+																"x": 0.01,
+																"y": 0.0
+															}
+														}
+													},
+													{
+														"time": 3.1009,
+														"type": "Linear",
+														"value": {
+															"__ctype__": "BW::Vector2",
+															"__cvalue__": {
+																"x": 0.0,
+																"y": 0.0
+															}
+														}
+													},
+													{
+														"time": 4.9997,
+														"type": "Hermite",
+														"value": {
+															"__ctype__": "BW::Vector2",
+															"__cvalue__": {}
+														}
+													}
+												],
+												"object": "55fccbf5-2d5a-47e5-abbf-1d5df8abcb59",
+												"property": [
+													{
+														"__ctype__": "std::string",
+														"__cvalue__": "properties"
+													},
+													{
+														"__ctype__": "std::string",
+														"__cvalue__": "mt_screen"
+													},
+													{
+														"__ctype__": "std::string",
+														"__cvalue__": "Common Properties"
+													},
+													{
+														"__ctype__": "std::string",
+														"__cvalue__": "Distortion UV Amount"
+													},
+													{
+														"__ctype__": "std::string",
+														"__cvalue__": "value"
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					"cgf::TransformComponent": {}
+				},
+				"name": "TurretScreen",
+				"uuid": "65eae7e5-5419-4f4a-9016-d1328c434516"
+			},
+			{
+				"children": [
+					{
+						"components": {
+							"BW::DynamicModel": {
+								"castShadows": false,
+								"modelName": "particles/Tank/customization/J40_Type_71_HO26_3Dst/Hull_health_bar.model"
+							},
+							"BW::ModelPropertyChanger": {},
+							"cgf::TransformComponent": {
+								"rotation/y": 0
+							}
+						},
+						"name": "Health_bar",
+						"uuid": "b8d1840c-24cf-4b3e-a636-2a542d259b4e"
+					}
+				],
+				"components": {
+					"BW::NodeFollowerComponent": {
+						"modelLink": "00000000-0000-0000-0000-000000000000",
+						"nodeName": "HP_J40_Attachment_Hull"
+					},
+					"BW::SequenceComponent": {
+						"activeLayer": 1,
+						"autoStart": true,
+						"layers": [
+							{
+								"duration": 2,
+								"tracks": [
+									{
+										"endTime": 2,
+										"object": "b8d1840c-24cf-4b3e-a636-2a542d259b4e",
+										"parameters": [
+											{
+												"component": "BW::ModelPropertyChanger",
+												"keys": [
+													{
+														"type": "Hermite",
+														"value": {
+															"__ctype__": "BW::Vector2",
+															"__cvalue__": {}
+														}
+													},
+													{
+														"time": 2,
+														"type": "Hermite",
+														"value": {
+															"__ctype__": "BW::Vector2",
+															"__cvalue__": {}
+														}
+													}
+												],
+												"object": "b8d1840c-24cf-4b3e-a636-2a542d259b4e",
+												"property": [
+													{
+														"__ctype__": "std::string",
+														"__cvalue__": "properties"
+													},
+													{
+														"__ctype__": "std::string",
+														"__cvalue__": "mt_glow"
+													},
+													{
+														"__ctype__": "std::string",
+														"__cvalue__": "Common Properties"
+													},
+													{
+														"__ctype__": "std::string",
+														"__cvalue__": "Diffuse UV Speed"
+													},
+													{
+														"__ctype__": "std::string",
+														"__cvalue__": "value"
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					"cgf::TransformComponent": {
+						"position/x": 0,
+						"rotation/y": -180,
+						"scale/x": 1
+					}
+				},
+				"name": "Health",
+				"uuid": "d82f5eae-515a-4040-8614-ee1c75c91217"
+			}
+		],
+		"components": {
+			"BW::DynamicModel": {
+				"castShadows": false,
+				"decorType": "0",
+				"disabledDomains": [
+					"Client",
+					"Server"
+				],
+				"isOverlayEnabled": "0",
+				"modelName": "vehicles/japan/J40_Type_71/_skins/J40_Type_71_HO26_3Dst/normal/lod0/Hull.model"
+			},
+			"cgf::TransformComponent": {}
+		},
+		"name": "J40_Type_71_HO26_3Dst",
+		"uuid": "00000000-0000-0000-0000-000000000000"
+	},
+	"version": 5,
+	"versionModules": {}
+}

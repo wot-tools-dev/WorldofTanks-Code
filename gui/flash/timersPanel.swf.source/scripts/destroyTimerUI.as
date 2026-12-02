@@ -2,7 +2,7 @@ package
 {
    import net.wg.gui.battle.views.destroyTimers.DestroyTimer;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol944")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol950")]
    public dynamic class destroyTimerUI extends DestroyTimer
    {
       

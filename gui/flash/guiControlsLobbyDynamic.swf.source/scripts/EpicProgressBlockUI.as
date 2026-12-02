@@ -2,7 +2,7 @@ package
 {
    import net.wg.gui.components.tooltips.inblocks.blocks.EpicProgressBlock;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol420")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol424")]
    public dynamic class EpicProgressBlockUI extends EpicProgressBlock
    {
       

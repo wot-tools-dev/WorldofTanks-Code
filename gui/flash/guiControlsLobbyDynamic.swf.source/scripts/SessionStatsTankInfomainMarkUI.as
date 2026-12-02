@@ -2,7 +2,7 @@ package
 {
    import net.wg.gui.lobby.sessionStats.components.SessionStatsTankInfoMainMark;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol325")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol329")]
    public dynamic class SessionStatsTankInfomainMarkUI extends SessionStatsTankInfoMainMark
    {
       

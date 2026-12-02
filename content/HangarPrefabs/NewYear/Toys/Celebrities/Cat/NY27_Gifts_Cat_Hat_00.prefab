@@ -1,0 +1,206 @@
+{
+	"__type__": "cgf::PrefabResource::RawData",
+	"objects": {
+		"children": [
+			{
+				"children": [
+					{
+						"components": {
+							"BW::Particle": {
+								"autoStart": true,
+								"disabledDomains": [
+									"Server"
+								],
+								"effect": "particles/New_Year/effects/NY27_cat_appear.eff",
+								"emissionRate": 1,
+								"emissionSize": {
+									"x": 0,
+									"y": 0,
+									"z": 0
+								},
+								"epicenterOffset": {
+									"x": 0,
+									"y": 0,
+									"z": 0
+								},
+								"fps": 1,
+								"gravity": 1,
+								"opacity": 1,
+								"startSpeed": {
+									"x": 1,
+									"y": 1
+								},
+								"tintColor": {
+									"value": 4294967295
+								},
+								"windWeight": 1
+							},
+							"cgf::TransformComponent": {
+								"position/x": 0,
+								"position/y": 0.15,
+								"position/z": 0
+							}
+						},
+						"flags": [
+							"SelfInactive"
+						],
+						"name": "hangEffect",
+						"uuid": "de7d5ce0-6e6b-35e7-8b05-db0a26fa7b57"
+					}
+				],
+				"components": {
+					"cgf::TransformComponent": {},
+					"script::HangEffectsOwner": {
+						"disabledDomains": [
+							"Server"
+						]
+					}
+				},
+				"name": "hangEffectOwner",
+				"uuid": "2ffe7dea-f09f-3242-9608-d154c1ac1790"
+			},
+			{
+				"children": [
+					{
+						"components": {
+							"BW::Animator": {
+								"autoStart": true,
+								"disabledDomains": [
+									"Server"
+								],
+								"layers": [
+									{
+										"autoStart": true,
+										"clip": "<Default Clip>",
+										"graphicsPreset": "TYPE_NULL_SHADING",
+										"lodScale": 1,
+										"path": "content/Hangars/Characters/NY_hangar/NY_animals/NY27_Cat/sequences/NY27_Cat_01.ssm",
+										"properties": {
+											"delay": "0",
+											"loop": "1",
+											"loopCount": "-1",
+											"speed": "1"
+										},
+										"weight": 1
+									}
+								]
+							},
+							"BW::Colliders": {
+								"colliders": [
+									{
+										"__ctype__": "BW::MeshColliderDesc",
+										"__cvalue__": {
+											"modelName": "content/Hangars/Characters/NY_hangar/NY_animals/NY27_Cat/normal/lod0/NY27_Cat_01_capsule.model"
+										}
+									}
+								]
+							},
+							"BW::DynamicModel": {
+								"castShadows": true,
+								"disabledDomains": [
+									"Server"
+								],
+								"modelName": "content/Hangars/Characters/NY_hangar/NY_animals/NY27_Cat/normal/lod0/NY27_Cat_01.model"
+							},
+							"BW::VSEComponent": {
+								"autoStart": true,
+								"disabledDomains": [
+									"Server",
+									"Editor"
+								],
+								"path": "holiday_ops/vscript/plans/holiday_ops/Cat.xml"
+							},
+							"cgf::TransformComponent": {
+								"disabledDomains": [
+									"Server"
+								]
+							},
+							"script::HighlightComponent": {
+								"color": {
+									"w": 1,
+									"x": 1,
+									"y": 0.77647,
+									"z": 0.25882
+								},
+								"colorIndex": "4",
+								"disabledDomains": [
+									"Server"
+								],
+								"drawerMode": "0",
+								"groupName": "sack_owner",
+								"overridenHighlightModel": "ffffffff-ffff-ffff-ffff-ffffffffffff"
+							},
+							"script::NewYearTagComponent": {
+								"disabledDomains": [
+									"Server"
+								],
+								"tag": "sack_owner"
+							},
+							"script::SelectionComponent": {
+								"disabledDomains": [
+									"Server"
+								],
+								"highlight": "1"
+							}
+						},
+						"flags": [
+							"SelfInactive"
+						],
+						"name": "Visual",
+						"uuid": "d5fa6b97-de9f-406f-9fff-015b682005c9"
+					}
+				],
+				"components": {
+					"cgf::TransformComponent": {},
+					"script::AppearanceDelayComponent": {
+						"delay": 0.5,
+						"disabledDomains": [
+							"Server",
+							"Editor"
+						]
+					}
+				},
+				"name": "appearanceDelayOwner",
+				"uuid": "dbb4b19f-5140-4898-8f1f-512862388847"
+			},
+			{
+				"components": {
+					"BW::GamefaceMarkerComponent": {
+						"collideWithScene": false,
+						"disabledDomains": [
+							"Server",
+							"Editor"
+						],
+						"viewKey": "0",
+						"viewName": "HOSackOwnerMarker",
+						"viewPath": "holiday_ops.gui.impl.lobby.markers.ho_sack_owner_marker",
+						"visibleDistance": 20
+					},
+					"cgf::TransformComponent": {
+						"disabledDomains": [
+							"Server"
+						],
+						"position": {
+							"x": 0,
+							"y": 0.55,
+							"z": 0
+						}
+					}
+				},
+				"name": "Marker",
+				"uuid": "604c59f1-399c-4e4b-8663-8d2d1ec7dd62"
+			}
+		],
+		"components": {
+			"cgf::TransformComponent": {
+				"disabledDomains": [
+					"Server"
+				]
+			}
+		},
+		"name": "NY27_Cat_01_Hat_00",
+		"uuid": "00000000-0000-0000-0000-000000000000"
+	},
+	"version": 5,
+	"versionModules": {}
+}

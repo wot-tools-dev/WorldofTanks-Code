@@ -1,0 +1,168 @@
+{
+	"__type__": "cgf::PrefabResource::RawData",
+	"objects": {
+		"children": [
+			{
+				"components": {
+					"BW::DynamicModel": {
+						"castShadows": true,
+						"decorType": "0",
+						"disabledDomains": [
+							"Client",
+							"Server"
+						],
+						"modelName": "grinch/vehicles/german/G00_Pillbox_grinch_big_bot/collision_client/Hull.model"
+					},
+					"cgf::TransformComponent": {
+						"position": {
+							"x": -33.5364990234375,
+							"y": 4.170949935913086,
+							"z": -32.95880126953125
+						},
+						"rotation": {
+							"x": -0.0,
+							"y": 72.5043716430664,
+							"z": 0.0
+						}
+					},
+					"script::GrinchDefenceTurretEmplacement": {}
+				},
+				"name": "base_defence_turrets",
+				"uuid": "08a3ca25-0255-47d6-969f-4ac89d51c882"
+			},
+			{
+				"components": {
+					"BW::AreaTriggerComponent": {},
+					"BW::CylinderArea": {
+						"height": 30.0,
+						"radius": 19.0
+					},
+					"cgf::TransformComponent": {}
+				},
+				"name": "area",
+				"uuid": "d37a2de2-1bf6-3ea9-8ab9-97d0efd35277"
+			},
+			{
+				"components": {
+					"BW::DynamicModel": {
+						"castShadows": true,
+						"decorType": "0",
+						"disabledDomains": [
+							"Client",
+							"Server"
+						],
+						"modelName": "grinch/vehicles/german/G00_Pillbox_grinch_big_bot/collision_client/Hull.model"
+					},
+					"cgf::TransformComponent": {
+						"position": {
+							"x": 33.268798828125,
+							"y": 3.8189399242401123,
+							"z": 19.760299682617188
+						},
+						"rotation": {
+							"x": -0.0,
+							"y": -75.00017547607422,
+							"z": 0.0
+						}
+					},
+					"script::GrinchDefenceTurretEmplacement": {}
+				},
+				"name": "base_defence_turrets",
+				"uuid": "c35c9d4c-6686-4b7d-afc8-b9ef77ebd133"
+			},
+			{
+				"components": {
+					"BW::DynamicModel": {
+						"castShadows": true,
+						"decorType": "0",
+						"disabledDomains": [
+							"Client",
+							"Server"
+						],
+						"modelName": "grinch/vehicles/german/G00_Pillbox_grinch_big_bot/collision_client/Hull.model"
+					},
+					"cgf::TransformComponent": {
+						"position": {
+							"x": -46.68230056762695,
+							"y": 4.154009819030762,
+							"z": 29.555599212646484
+						},
+						"rotation": {
+							"x": -0.0,
+							"y": 75.00017547607422,
+							"z": 0.0
+						}
+					},
+					"script::GrinchDefenceTurretEmplacement": {}
+				},
+				"name": "base_defence_turrets",
+				"uuid": "4c278676-3329-4c3c-b301-3204ad84f12b"
+			}
+		],
+		"components": {
+			"script::GrinchCapturablePointComponent": {
+				"capturablePointName": {
+					"__ctype__": "std::string",
+					"__cvalue__": "B"
+				},
+				"maxPoints": {
+					"__ctype__": "int32",
+					"__cvalue__": 100
+				},
+				"pointsForInvader": {
+					"__ctype__": "int32",
+					"__cvalue__": 5
+				},
+				"rollbackPoints": {
+					"__ctype__": "int32",
+					"__cvalue__": 5
+				},
+				"trigger": {
+					"__ctype__": "BW::UUID",
+					"__cvalue__": "d37a2de2-1bf6-3ea9-8ab9-97d0efd35277"
+				}
+			},
+			"cgf::TransformComponent": {},
+			"cgf::network::NetworkComponent": {
+				"disabledDomains": [
+					"Editor"
+				]
+			},
+			"cgf::network::NetworkEntity": {
+				"disabledDomains": [
+					"Editor"
+				]
+			},
+			"cgf::network::NetworkTransformComponent": {
+				"detailed": false,
+				"disabledDomains": [
+					"Editor"
+				],
+				"filterType": "NO_SYNC"
+			},
+			"script::GrinchCapturableMinimapMarker": {
+				"areaRadius": "0",
+				"container": "flags",
+				"disabledDomains": [
+					"Server",
+					"Editor"
+				],
+				"disappearanceRadius": "1",
+				"offset": {
+					"x": 0.0,
+					"y": 0.0,
+					"z": 0.0
+				},
+				"onlyTranslation": "0",
+				"reverseDisappearing": "0",
+				"symbol": "team_0_B_base",
+				"type": "static"
+			},
+			"cgf::network::ReplicableComponent": {}
+		},
+		"name": "mini_base",
+		"uuid": "00000000-0000-0000-0000-000000000000"
+	},
+	"version": 5,
+	"versionModules": {}
+}

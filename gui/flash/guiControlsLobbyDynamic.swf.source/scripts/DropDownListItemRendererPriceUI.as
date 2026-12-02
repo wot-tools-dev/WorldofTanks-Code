@@ -2,7 +2,7 @@ package
 {
    import net.wg.gui.components.controls.DropDownListItemRendererPrice;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol523")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol527")]
    public dynamic class DropDownListItemRendererPriceUI extends DropDownListItemRendererPrice
    {
       

@@ -2,7 +2,7 @@ package
 {
    import net.wg.gui.components.tooltips.AchievementsCustomBlockItem;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol528")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol532")]
    public dynamic class AchievementsCustomBlockItem extends net.wg.gui.components.tooltips.AchievementsCustomBlockItem
    {
       

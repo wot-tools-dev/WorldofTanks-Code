@@ -2,7 +2,7 @@ package
 {
    import net.wg.gui.components.tooltips.inblocks.blocks.AdvancedKeyBlock;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol457")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol461")]
    public dynamic class AdvancedKeyBlockUI extends AdvancedKeyBlock
    {
       

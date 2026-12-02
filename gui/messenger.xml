@@ -730,6 +730,9 @@ _(#messenger:battle/toolTips/mutePlayer){/BODY}	</value>
     <personalReservesRelease>	&lt;font color="#8C8C7E"&gt;_(#messenger:serviceChannelMessages/personalReservesRelease/description)&lt;/font&gt;&lt;font color="#E9E2BF"&gt;%(boosterCount)s&lt;/font&gt;	</personalReservesRelease>
     <pm3Gray>	&lt;font color="#807e79"&gt;%(message)s&lt;/font&gt;	</pm3Gray>
     <pm3Beige>	&lt;font color="#c7c5bb"&gt;%(message)s&lt;/font&gt;	</pm3Beige>
+    <currencyReserveCredits>	&lt;font color='#8C8C7E'&gt;_(#messenger:serviceChannelMessages/currencyUpdate/received/credits): &lt;font color='#C5CFCF'&gt;%(credits)s&lt;/font&gt;&lt;/font&gt;&lt;br/&gt;	</currencyReserveCredits>
+    <currencyReserveGold>	&lt;font color='#8C8C7E'&gt;_(#messenger:serviceChannelMessages/currencyUpdate/received/gold): &lt;font color='#FFC363'&gt;%(gold)s&lt;/font&gt;&lt;/font&gt;&lt;br/&gt;	</currencyReserveGold>
+    <currencyReserveFreeXP>	&lt;font color='#8C8C7E'&gt;_(#messenger:serviceChannelMessages/currencyUpdate/received/freeXP): &lt;font color='#D6D7D4'&gt;%(freeXP)s&lt;/font&gt;&lt;/font&gt;&lt;br/&gt;	</currencyReserveFreeXP>
     <challengesSpentCredits>	&lt;font color='#8C8C7E'&gt;_(#system_messages:challenges/formatter/spent/credits) &lt;font color='#D6D7D4'&gt;%(amount)s&lt;/font&gt;&lt;/font&gt;	</challengesSpentCredits>
     <challengesSpentGold>	&lt;font color='#8C8C7E'&gt;_(#system_messages:challenges/formatter/spent/gold) &lt;font color='#FFC363'&gt;%(amount)s&lt;/font&gt;&lt;/font&gt;	</challengesSpentGold>
     <challengesSpentCrystal>	&lt;font color='#8C8C7E'&gt;_(#system_messages:challenges/formatter/spent/crystal) &lt;font color='#C9C9B6'&gt;%(amount)s&lt;/font&gt;&lt;/font&gt;	</challengesSpentCrystal>
@@ -2268,26 +2271,12 @@ _(#messenger:battle/toolTips/mutePlayer){/BODY}	</value>
         </button>
       </buttonsLayout>
     </ProgressiveRewardNotification>
-    <PiggyBankSmashedMessage>
+    <CurrencyReservesOpenedMessage>
       <type>	grey	</type>
-      <icon>	CreditsIcon	</icon>
-      <message>	&lt;font face="$TitleFont" size="15" color="#E9E2BF"&gt;_(#messenger:serviceChannelMessages/piggyBank/title)&lt;/font&gt;
-&lt;font color='#8C8C7E'&gt;_(#messenger:serviceChannelMessages/currencyUpdate/received/credits): &lt;font color='#C5CFCF'&gt;%(credits)s&lt;/font&gt;&lt;br/&gt;_(#messenger:serviceChannelMessages/piggyBank/continueAfterSmashed/piggyBank)	</message>
-    </PiggyBankSmashedMessage>
-    <GoldReserveSmashedMessage>
-      <type>	grey	</type>
-      <icon>	GoldIcon	</icon>
-      <message>	&lt;font face="$TitleFont" size="15" color="#E9E2BF"&gt;_(#messenger:serviceChannelMessages/wotPlus/goldReserve/smash/title)&lt;/font&gt;
-&lt;font color='#8C8C7E'&gt;_(#messenger:serviceChannelMessages/currencyUpdate/received/gold): &lt;font color='#FFC363'&gt;%(gold)s&lt;/font&gt;&lt;br/&gt;_(#messenger:serviceChannelMessages/piggyBank/continueAfterSmashed/goldBank)	</message>
-    </GoldReserveSmashedMessage>
-    <CurrenciesReservesSmashedMessage>
-      <type>	grey	</type>
-      <icon>	GoldAndCreditsIcon	</icon>
-      <message>	&lt;font face="$TitleFont" size="15" color="#E9E2BF"&gt;_(#messenger:serviceChannelMessages/currenciesReserves/smash/title)&lt;/font&gt;
-&lt;font color='#8C8C7E'&gt;_(#messenger:serviceChannelMessages/currencyUpdate/received/credits): &lt;font color='#C5CFCF'&gt;%(credits)s&lt;/font&gt;
-&lt;font color='#8C8C7E'&gt;_(#messenger:serviceChannelMessages/currencyUpdate/received/gold): &lt;font color='#FFC363'&gt;%(gold)s&lt;/font&gt;
-_(#messenger:serviceChannelMessages/piggyBank/continueAfterSmashed)	</message>
-    </CurrenciesReservesSmashedMessage>
+      <priority>	low	</priority>
+      <icon>	GoldAndCreditsAndFreeXPIcon	</icon>
+      <message>	&lt;font face="$TitleFont" size="15" color="#E9E2BF"&gt;_(#messenger:serviceChannelMessages/currencyReserves/opened/title)&lt;/font&gt;&lt;br/&gt;&lt;br/&gt;%(rows)s&lt;br/&gt;_(#messenger:serviceChannelMessages/piggyBank/continueAfterSmashed)	</message>
+    </CurrencyReservesOpenedMessage>
     <BlackMapRemovedMessage>
       <type>	grey	</type>
       <priority>	medium	</priority>
@@ -2803,6 +2792,24 @@ _(#messenger:serviceChannelMessages/piggyBank/continueAfterSmashed)	</message>
       <icon>	InformationIcon	</icon>
       <message>	&lt;font color='#8C8C7E'&gt;_(#system_messages:piggyBank/piggyBankFull)&lt;/font&gt;	</message>
     </PiggyBankCreditsFullMessage>
+    <FreeXpReserveFullMessage>
+      <type>	grey	</type>
+      <priority>	low	</priority>
+      <icon>	InformationIcon	</icon>
+      <message>	&lt;font face="$TitleFont" size="15" color="#E9E2BF"&gt;_(#messenger:serviceChannelMessages/freeXpReserve/isFull/title)&lt;/font&gt;	</message>
+    </FreeXpReserveFullMessage>
+    <FreeXpReserveDisabledMessageSysMessage>
+      <priority>	low	</priority>
+      <type>	grey	</type>
+      <icon>	InformationIcon	</icon>
+      <message>	&lt;font face="$TitleFont" size="15" color="#E9E2BF"&gt;%(text)s&lt;/font&gt;&lt;br/&gt;&lt;br/&gt;&lt;font color='#8C8C7E'&gt;%(body)s&lt;/font&gt;	</message>
+    </FreeXpReserveDisabledMessageSysMessage>
+    <FreeXpReserveEnabledMessageSysMessage>
+      <priority>	low	</priority>
+      <type>	grey	</type>
+      <icon>	InformationIcon	</icon>
+      <message>	&lt;font face="$TitleFont" size="15" color="#E9E2BF"&gt;%(text)s&lt;/font&gt;	</message>
+    </FreeXpReserveEnabledMessageSysMessage>
     <BonusExcludedMapAvailable>
       <priority>	high	</priority>
       <type>	yellow	</type>
@@ -3676,5 +3683,11 @@ _(#messenger:serviceChannelMessages/piggyBank/continueAfterSmashed)	</message>
       <icon>	InformationIcon	</icon>
       <message>	&lt;font face="$TitleFont" size="15" color="#E9E2BF"&gt;_(#system_messages:challenges/challengeMissionComplete/header)&lt;/font&gt;&lt;br/&gt;&lt;br/&gt;&lt;font color='#8C8C7E'&gt;%(header)s&lt;/font&gt;&lt;br/&gt;&lt;br/&gt;&lt;font color='#8C8C7E'&gt;%(text)s&lt;/font&gt;	</message>
     </ChallengesKingRewardSysMessage>
+    <FreeXPVehicleObtainedNotification>
+      <groupID>	info	</groupID>
+      <priority>	high	</priority>
+      <gfViewName>	FreeXPVehicleObtainedNotification	</gfViewName>
+      <linkage>	GamefaceNotification	</linkage>
+    </FreeXPVehicleObtainedNotification>
   </htmlTemplates>
 </messenger.xml>

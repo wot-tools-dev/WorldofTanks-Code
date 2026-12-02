@@ -1,0 +1,112 @@
+{
+	"__type__": "cgf::PrefabResource::RawData",
+	"objects": {
+		"children": [
+			{
+				"components": {
+					"BW::AreaTriggerComponent": {
+						"disabledDomains": [
+							"Client"
+						]
+					},
+					"BW::CylinderArea": {
+						"disabledDomains": [
+							"Client"
+						],
+						"height": 6.0,
+						"radius": 30.0
+					},
+					"cgf::TransformComponent": {
+						"position": {
+							"x": 0.0,
+							"y": -3.0,
+							"z": 0.0
+						}
+					},
+					"script::GrinchFreezingTriggerComponent": {
+						"trigger": "891bc422-a4e4-30f4-85bf-3a3fdf3bd570"
+					}
+				},
+				"name": "area",
+				"uuid": "891bc422-a4e4-30f4-85bf-3a3fdf3bd570"
+			},
+			{
+				"components": {
+					"BW::Animator": {
+						"autoStart": true,
+						"disabledDomains": [
+							"Server"
+						],
+						"layers": [
+							{
+								"autoStart": false,
+								"clip": "<Default Clip>",
+								"graphicsPreset": "TYPE_NULL_SHADING",
+								"layerName": "0",
+								"lodScale": 1.0,
+								"path": "particles/eff_sequence/grinch/blizzard/226_gift_attack_blizzard_start.seq",
+								"properties": {
+									"delay": "0",
+									"loop": "0",
+									"loopCount": "1",
+									"speed": "1"
+								},
+								"weight": 1.0
+							}
+						]
+					},
+					"cgf::TransformComponent": {}
+				},
+				"flags": [
+					"SelfInactive"
+				],
+				"name": "visual",
+				"uuid": "6657cc75-6e86-314b-93be-d26adb07d16e"
+			}
+		],
+		"components": {
+			"BW::SequenceComponent": {
+				"activeLayer": 1,
+				"autoStart": true,
+				"layers": [
+					{
+						"alwaysEnabled": false,
+						"duration": 3.0,
+						"loop": false,
+						"pauseOnEnd": false,
+						"tracks": [
+							{
+								"endTime": 3.0,
+								"object": "6657cc75-6e86-314b-93be-d26adb07d16e",
+								"parameters": [],
+								"startTime": 0.0
+							}
+						]
+					}
+				]
+			},
+			"cgf::TransformComponent": {},
+			"cgf::network::NetworkComponent": {
+				"disabledDomains": [
+					"Editor"
+				]
+			},
+			"cgf::network::NetworkEntity": {
+				"disabledDomains": [
+					"Editor"
+				]
+			},
+			"cgf::network::NetworkTransformComponent": {
+				"detailed": false,
+				"disabledDomains": [
+					"Editor"
+				],
+				"filterType": "LINEAR_FILTER"
+			}
+		},
+		"name": "blizzard_hint",
+		"uuid": "00000000-0000-0000-0000-000000000000"
+	},
+	"version": 5,
+	"versionModules": {}
+}

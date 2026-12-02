@@ -2,7 +2,7 @@ package
 {
    import net.wg.gui.components.tooltips.ModuleItem;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol341")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol345")]
    public dynamic class ModuleItemUI extends ModuleItem
    {
       

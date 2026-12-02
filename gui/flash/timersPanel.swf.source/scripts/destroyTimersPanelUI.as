@@ -2,7 +2,7 @@ package
 {
    import net.wg.gui.battle.components.TimersPanel;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol946")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol952")]
    public dynamic class destroyTimersPanelUI extends TimersPanel
    {
       

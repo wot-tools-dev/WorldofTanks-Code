@@ -1,0 +1,197 @@
+{
+	"__type__": "cgf::PrefabResource::RawData",
+	"objects": {
+		"children": [
+			{
+				"components": {
+					"BW::DynamicModel": {
+						"castShadows": true,
+						"decorType": "0",
+						"disabledDomains": [
+							"Server"
+						],
+						"modelName": "content/Environment/hd_env_UNI_233_PaperGift/normal/lod0/hd_env_UNI_233_PaperGift_04.model"
+					},
+					"cgf::TransformComponent": {}
+				},
+				"name": "visual_present",
+				"uuid": "d7270bc4-450b-4f7b-97d6-675cfd5b63fa"
+			},
+			{
+				"components": {
+					"BW::AreaTriggerComponent": {},
+					"BW::CylinderArea": {
+						"height": 8.0,
+						"radius": 5.0
+					},
+					"cgf::TransformComponent": {
+						"position": {
+							"x": 0.0,
+							"y": -0.031837500631809235,
+							"z": 0.0
+						}
+					},
+					"script::PresentPickupAreaTriggerComponent": {
+						"trigger": "4a6d8f3b-6256-450d-9bdd-2ec48bc7ef1e"
+					}
+				},
+				"name": "area",
+				"uuid": "4a6d8f3b-6256-450d-9bdd-2ec48bc7ef1e"
+			},
+			{
+				"components": {
+					"BW::Particle": {
+						"autoStart": true,
+						"disabledDomains": [
+							"Server"
+						],
+						"effect": "particles/Environment/interior/226_gift_attack_glow_present_01.eff",
+						"emissionRate": 1.0,
+						"emissionSize": {
+							"x": 0.0,
+							"y": 0.0,
+							"z": 0.0
+						},
+						"epicenterOffset": {
+							"x": 0.0,
+							"y": 0.0,
+							"z": 0.0
+						},
+						"fps": 1.0,
+						"gravity": 1.0,
+						"opacity": 1.0,
+						"startSpeed": {
+							"x": 1.0,
+							"y": 1.0
+						},
+						"tintColor": {
+							"value": 4294967295
+						},
+						"windWeight": 1.0
+					},
+					"cgf::TransformComponent": {}
+				},
+				"flags": [
+					"SelfInactive"
+				],
+				"name": "effect_flare",
+				"uuid": "07f7541d-cc4b-4094-aaa5-2e9042f127be"
+			}
+		],
+		"components": {
+			"BW::AreaTriggerTarget": {},
+			"BW::Colliders": {
+				"colliders": [
+					{
+						"__ctype__": "BW::BoxColliderDesc",
+						"__cvalue__": {
+							"transform": "((     3.1,       0,       0,       0), (       0,     2.5,       0,       0), (       0,       0,     3.1,       0), (       0,       1.28,       0,       1))"
+						}
+					}
+				]
+			},
+			"script::OnDisappearPrefabSpawnComponent": {
+				"disabledDomains": [
+					"Server",
+					"Editor"
+				],
+				"prefab": "content/CGFPrefabs/grinch/presents/present_pickup_big.prefab"
+			},
+			"BW::RigidBodyComponent": {
+				"bodiesFrictionFactor": 0.30000001192092896,
+				"centerOfMass": {
+					"x": 0.0,
+					"y": 0.0,
+					"z": 0.0
+				},
+				"collideWithBodies": true,
+				"collideWithBoundingBox": "1",
+				"collideWithDestructibles": true,
+				"collideWithOnlyLeavesTrees": false,
+				"collideWithSimulationObjects": true,
+				"collideWithStatics": true,
+				"collideWithTerrain": true,
+				"collideWithVehicles": false,
+				"destructiblesFrictionFactor": 1.0,
+				"disabledDomains": [
+					"Client"
+				],
+				"generateVelocities": false,
+				"inertiaFactors": {
+					"x": 1.0,
+					"y": 1.0,
+					"z": 1.0
+				},
+				"isTrigger": false,
+				"mass": 300.0,
+				"simulationObjectsFrictionFactor": 0.30000001192092896,
+				"state": "Dynamic",
+				"staticsFrictionFactor": 0.30000001192092896,
+				"terrainFrictionFactor": 0.30000001192092896,
+				"vehiclesFrictionFactors": 0.30000001192092896
+			},
+			"BW::SequenceComponent": {
+				"activeLayer": 1,
+				"autoStart": true,
+				"layers": [
+					{
+						"alwaysEnabled": false,
+						"duration": 1.0,
+						"loop": false,
+						"pauseOnEnd": true,
+						"tracks": [
+							{
+								"endTime": 1.0,
+								"object": "07f7541d-cc4b-4094-aaa5-2e9042f127be",
+								"parameters": [],
+								"startTime": 0.0
+							}
+						]
+					}
+				],
+				"speed": "1"
+			},
+			"cgf::TransformComponent": {},
+			"cgf::network::NetworkComponent": {
+				"disabledDomains": [
+					"Editor"
+				]
+			},
+			"cgf::network::NetworkEntity": {
+				"disabledDomains": [
+					"Editor"
+				]
+			},
+			"cgf::network::NetworkTransformComponent": {
+				"detailed": false,
+				"disabledDomains": [
+					"Editor"
+				],
+				"filterType": "LINEAR_FILTER"
+			},
+			"script::BigPresentDeliverableComponent": {},
+			"script::GrinchMinimapMarker": {
+				"areaRadius": "0",
+				"container": "points",
+				"disabledDomains": [
+					"Server",
+					"Editor"
+				],
+				"disappearanceRadius": "1",
+				"offset": {
+					"x": 0.0,
+					"y": 0.0,
+					"z": 0.0
+				},
+				"onlyTranslation": "1",
+				"reverseDisappearing": "0",
+				"symbol": "big_present",
+				"type": "static"
+			}
+		},
+		"name": "big_present",
+		"uuid": "00000000-0000-0000-0000-000000000000"
+	},
+	"version": 5,
+	"versionModules": {}
+}

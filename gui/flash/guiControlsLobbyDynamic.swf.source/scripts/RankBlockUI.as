@@ -2,7 +2,7 @@ package
 {
    import net.wg.gui.components.tooltips.inblocks.blocks.RankBlock;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol339")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol343")]
    public dynamic class RankBlockUI extends RankBlock
    {
       

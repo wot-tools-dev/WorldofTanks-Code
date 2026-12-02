@@ -1,0 +1,89 @@
+{
+	"__type__": "cgf::PrefabResource::RawData",
+	"objects": {
+		"children": [
+			{
+				"components": {
+					"BW::Particle": {
+						"autoStart": true,
+						"disabledDomains": [
+							"Server"
+						],
+						"effect": "particles/Environment/winter_raid_26/abilities/ability_jump_trail_01.eff",
+						"emissionRate": 1.0,
+						"emissionSize": {
+							"x": 0.0,
+							"y": 0.0,
+							"z": 0.0
+						},
+						"epicenterOffset": {
+							"x": 0.0,
+							"y": 0.0,
+							"z": 0.0
+						},
+						"fps": 1.0,
+						"gravity": 1.0,
+						"opacity": 1.0,
+						"startSpeed": {
+							"x": 1.0,
+							"y": 1.0
+						},
+						"tintColor": {
+							"value": 4294967295
+						},
+						"windWeight": 1.0
+					},
+					"cgf::TransformComponent": {}
+				},
+				"name": "jump_adri",
+				"uuid": "0b4343d8-2282-43c2-851e-2478f8f1d47e"
+			}
+		],
+		"components": {
+			"BW::GameObjectFollowerComponent": {
+				"pitchRotation": false,
+				"rollRotation": false,
+				"scale": false,
+				"target": "00000000-0000-0000-0000-000000000002",
+				"translation": true,
+				"yawRotation": false
+			},
+			"BW::RemoveGoDelayedComponent": {
+				"delay": 4.0
+			},
+			"BW::Sound3DComponent": {
+				"AutoStart": true,
+				"Event name": "ev_grinch_gameplay_ability_jump",
+				"Fade time": 0.0,
+				"Fade type": 4,
+				"Object name": "grinch_gameplay_ability_jump",
+				"Volume": 1.0,
+				"disabledDomains": [
+					"Server"
+				]
+			},
+			"cgf::TransformComponent": {},
+			"cgf::network::NetworkComponent": {
+				"disabledDomains": [
+					"Editor"
+				]
+			},
+			"cgf::network::NetworkEntity": {
+				"disabledDomains": [
+					"Editor"
+				]
+			},
+			"cgf::network::NetworkTransformComponent": {
+				"detailed": false,
+				"disabledDomains": [
+					"Editor"
+				],
+				"filterType": "LINEAR_FILTER"
+			}
+		},
+		"name": "jump_start",
+		"uuid": "00000000-0000-0000-0000-000000000000"
+	},
+	"version": 5,
+	"versionModules": {}
+}

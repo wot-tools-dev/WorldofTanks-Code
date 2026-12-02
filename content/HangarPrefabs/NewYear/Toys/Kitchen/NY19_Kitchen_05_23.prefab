@@ -1,0 +1,304 @@
+{
+	"__type__": "cgf::PrefabResource::RawData",
+	"objects": {
+		"children": [
+			{
+				"children": [
+					{
+						"children": [
+							{
+								"components": {
+									"BW::Particle": {
+										"autoStart": true,
+										"disabledDomains": [
+											"Server"
+										],
+										"effect": "particles/Environment/hangar/new_year_cust_kitchen_g5.eff",
+										"emissionRate": 1,
+										"emissionSize": {
+											"x": 0,
+											"y": 0,
+											"z": 0
+										},
+										"epicenterOffset": {
+											"x": 0,
+											"y": 0,
+											"z": 0
+										},
+										"fps": 1,
+										"gravity": 1,
+										"opacity": 1,
+										"startSpeed": {
+											"x": 1,
+											"y": 1
+										},
+										"tintColor": {
+											"value": 4294967295
+										},
+										"windWeight": 1
+									},
+									"cgf::TransformComponent": {
+										"disabledDomains": [
+											"Server"
+										],
+										"position": {
+											"x": -0.17589,
+											"y": 3.0972e-07,
+											"z": 0.65931
+										}
+									}
+								},
+								"flags": [
+									"SelfInactive"
+								],
+								"name": "hangEffect",
+								"uuid": "4ed3d419-e48f-40fe-8bbd-2bd23924cb5e"
+							}
+						],
+						"components": {
+							"cgf::TransformComponent": {
+								"disabledDomains": [
+									"Server"
+								]
+							},
+							"script::HangEffectsOwner": {
+								"disabledDomains": [
+									"Server"
+								]
+							}
+						},
+						"name": "hangEffectOwner",
+						"uuid": "b6be1301-ea64-4ba4-a847-10a0a33e38d9"
+					},
+					{
+						"children": [
+							{
+								"children": [
+									{
+										"components": {
+											"BW::SpotLightComponent": {
+												"descriptor": {
+													"commonLightDesc": {
+														"castShadows": false,
+														"color": {
+															"a": 1,
+															"b": 0.31765,
+															"g": 0.65098,
+															"r": 1
+														},
+														"colorTemperature": 1000,
+														"decorType": 0,
+														"disableOnGenLights": true,
+														"drawType": "AUTO",
+														"innerRadius": 0,
+														"isScrollingTexture": "0",
+														"isVolumetric": false,
+														"lodShift": 0,
+														"multiplier": 5,
+														"outerRadius": 1.5,
+														"position": {
+															"x": 0,
+															"y": 0,
+															"z": 0
+														},
+														"scrollingDirection": {
+															"x": 1,
+															"y": 0
+														},
+														"scrollingSpeed": "1",
+														"shadowBias": 0.0001,
+														"shadowsQuality": "Low",
+														"shadowsType": "Dynamic",
+														"tilingFactor": {
+															"x": 1,
+															"y": 1
+														},
+														"useColorTemperature": false,
+														"volumetricIntensity": 0.3
+													},
+													"coneAngle": 170
+												},
+												"disabledDomains": [
+													"Server"
+												]
+											},
+											"cgf::TransformComponent": {
+												"position": {
+													"x": 0.17452,
+													"y": 1.9342,
+													"z": -0.078849
+												},
+												"rotation": {
+													"x": 90,
+													"y": -8.5377e-07,
+													"z": 0
+												}
+											}
+										},
+										"name": "Light 0",
+										"uuid": "aface901-ec96-43f2-81df-fd72c173a852"
+									},
+									{
+										"components": {
+											"BW::DynamicModel": {
+												"castShadows": false,
+												"decorType": "0",
+												"disabledDomains": [
+													"Server"
+												],
+												"isOverlayEnabled": "0",
+												"modelName": "content/Hangars/hangar_NewYear/Hangar_Customization/Kitchen/NY19_Kitchen_05_23/normal/lod0/NY19_Kitchen_05_23_Outline.model"
+											},
+											"cgf::TransformComponent": {}
+										},
+										"name": "outline",
+										"uuid": "a8a3ecf5-8051-45ed-beb0-3fbe3b23c244"
+									},
+									{
+										"components": {
+											"BW::Animator": {
+												"autoStart": false,
+												"disabledDomains": [
+													"Server"
+												],
+												"dynamicModelLinkType": "Self",
+												"layers": [
+													{
+														"autoStart": true,
+														"clip": "<Default Clip>",
+														"graphicsPreset": "TYPE_NULL_SHADING",
+														"layerName": "0",
+														"lodScale": 1,
+														"path": "particles/New_Year/sequences/ny_kitchen.seq",
+														"properties": {
+															"delay": "0",
+															"loop": "1",
+															"loopCount": "-1",
+															"speed": "1"
+														},
+														"weight": 1
+													}
+												]
+											},
+											"cgf::TransformComponent": {
+												"position": {
+													"x": -0.99317,
+													"y": -0.27076,
+													"z": 0.44884
+												},
+												"rotation": {
+													"x": 1.8192e-05,
+													"y": -30.377,
+													"z": 1.8013e-05
+												}
+											}
+										},
+										"name": "seller",
+										"uuid": "577b5eaf-4fda-4e7c-ab32-c28bc54315ca"
+									}
+								],
+								"components": {
+									"BW::Colliders": {
+										"colliders": [
+											{
+												"__ctype__": "BW::MeshColliderDesc",
+												"__cvalue__": {
+													"modelName": "content/Hangars/hangar_NewYear/Hangar_Customization/Kitchen/NY19_Kitchen_05_23/normal/lod0/NY19_Kitchen_05_23_Outline.model",
+													"moduleName": "default"
+												}
+											}
+										],
+										"disabledDomains": [
+											"Server"
+										]
+									},
+									"BW::DynamicModel": {
+										"castShadows": true,
+										"decorType": "0",
+										"disabledDomains": [
+											"Server"
+										],
+										"isOverlayEnabled": "0",
+										"modelName": "content/Hangars/hangar_NewYear/Hangar_Customization/Kitchen/NY19_Kitchen_05_23/normal/lod0/NY19_Kitchen_05_23.model"
+									},
+									"BW::VSEComponent": {
+										"autoStart": true,
+										"disabledDomains": [
+											"Server",
+											"Editor"
+										],
+										"path": "holiday_ops/vscript/plans/holiday_ops/FieldKitchen.xml"
+									},
+									"cgf::TransformComponent": {
+										"disabledDomains": [
+											"Server"
+										],
+										"position/y": 0.12462
+									},
+									"script::HighlightComponent": {
+										"color": {
+											"w": 1,
+											"x": 0.212,
+											"y": 0.843,
+											"z": 1
+										},
+										"colorIndex": "4",
+										"disabledDomains": [
+											"Server"
+										],
+										"drawerMode": "0",
+										"groupName": "Fair",
+										"overridenHighlightModel": "a8a3ecf5-8051-45ed-beb0-3fbe3b23c244"
+									}
+								},
+								"flags": [
+									"SelfInactive"
+								],
+								"name": "appearance",
+								"uuid": "c3887a1d-fce2-4af9-ad40-8acab8d2a1c3"
+							}
+						],
+						"components": {
+							"cgf::TransformComponent": {
+								"disabledDomains": [
+									"Server"
+								]
+							},
+							"script::AppearanceDelayComponent": {
+								"delay": 0.5,
+								"disabledDomains": [
+									"Server"
+								]
+							}
+						},
+						"name": "appearanceDelayOwner",
+						"uuid": "77932bdf-0e5a-42a4-a5d3-d9f1be0cc6db"
+					}
+				],
+				"components": {
+					"cgf::TransformComponent": {
+						"disabledDomains": [
+							"Server"
+						],
+						"position/x": -0.46925,
+						"position/y": -0.035,
+						"position/z": -0.45399,
+						"rotation/y": -32.237
+					}
+				},
+				"name": "Transform",
+				"uuid": "cc224713-92af-46e6-bb5e-a11340fe6aa0"
+			}
+		],
+		"components": {
+			"cgf::TransformComponent": {
+				"disabledDomains": [
+					"Server"
+				]
+			}
+		},
+		"uuid": "00000000-0000-0000-0000-000000000000"
+	},
+	"version": 5,
+	"versionModules": {}
+}

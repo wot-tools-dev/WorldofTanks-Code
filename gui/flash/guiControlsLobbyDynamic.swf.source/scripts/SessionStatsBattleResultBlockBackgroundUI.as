@@ -2,7 +2,7 @@ package
 {
    import flash.display.MovieClip;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol334")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol338")]
    public dynamic class SessionStatsBattleResultBlockBackgroundUI extends MovieClip
    {
       

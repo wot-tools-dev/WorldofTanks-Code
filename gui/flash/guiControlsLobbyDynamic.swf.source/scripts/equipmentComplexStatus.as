@@ -2,7 +2,7 @@ package
 {
    import flash.display.Sprite;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol496")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol500")]
    public dynamic class equipmentComplexStatus extends Sprite
    {
       

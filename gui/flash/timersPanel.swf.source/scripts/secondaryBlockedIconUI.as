@@ -2,7 +2,7 @@ package
 {
    import flash.display.BitmapData;
    
-   [Embed(source="/_assets/18_secondaryBlockedIconUI.png")]
+   [Embed(source="/_assets/24_secondaryBlockedIconUI.png")]
    public dynamic class secondaryBlockedIconUI extends BitmapData
    {
       

@@ -2,7 +2,7 @@ package
 {
    import net.wg.gui.components.tooltips.inblocks.blocks.SaleTextParameterBlock;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol362")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol366")]
    public dynamic class SaleTextParameterBlockUI extends SaleTextParameterBlock
    {
       

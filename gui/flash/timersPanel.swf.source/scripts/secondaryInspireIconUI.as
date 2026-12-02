@@ -2,7 +2,7 @@ package
 {
    import flash.display.BitmapData;
    
-   [Embed(source="/_assets/10_secondaryInspireIconUI.png")]
+   [Embed(source="/_assets/12_secondaryInspireIconUI.png")]
    public dynamic class secondaryInspireIconUI extends BitmapData
    {
       

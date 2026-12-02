@@ -1,0 +1,178 @@
+{
+	"__type__": "cgf::PrefabResource::RawData",
+	"objects": {
+		"children": [
+			{
+				"children": [
+					{
+						"components": {
+							"BW::Particle": {
+								"autoStart": true,
+								"disabledDomains": [
+									"Server"
+								],
+								"effect": "particles/New_Year/effects/Ball_appear.eff",
+								"emissionRate": 1,
+								"emissionSize": {
+									"x": 0,
+									"y": 0,
+									"z": 0
+								},
+								"epicenterOffset": {
+									"x": 0,
+									"y": 0,
+									"z": 0
+								},
+								"fps": 1,
+								"gravity": 1,
+								"opacity": 1,
+								"startSpeed": {
+									"x": 1,
+									"y": 1
+								},
+								"tintColor": {
+									"value": 4294967295
+								},
+								"windWeight": 1
+							},
+							"cgf::TransformComponent": {
+								"disabledDomains": [
+									"Server"
+								]
+							}
+						},
+						"flags": [
+							"SelfInactive"
+						],
+						"name": "hangEffect",
+						"uuid": "4f73698c-0e89-4782-a584-b32b8a111d24"
+					}
+				],
+				"components": {
+					"cgf::TransformComponent": {
+						"disabledDomains": [
+							"Server"
+						]
+					},
+					"script::HangEffectsOwner": {
+						"disabledDomains": [
+							"Server"
+						]
+					}
+				},
+				"name": "hangEffectOwner",
+				"uuid": "2722b631-aa38-4c99-8663-7ab2e435f3c0"
+			},
+			{
+				"children": [
+					{
+						"components": {
+							"BW::Animator": {
+								"autoStart": false,
+								"disabledDomains": [
+									"Server"
+								],
+								"dynamicModelLinkType": "Self",
+								"layers": [
+									{
+										"autoStart": false,
+										"clip": "<Default Clip>",
+										"graphicsPreset": "TYPE_NULL_SHADING",
+										"layerName": "Click",
+										"lodScale": 1,
+										"path": "particles/New_Year/sequences/ny_onclick_ny.seq",
+										"properties": {
+											"delay": "0",
+											"loop": "0",
+											"loopCount": "-1",
+											"speed": "1"
+										},
+										"weight": 1
+									},
+									{
+										"autoStart": true,
+										"clip": "<Default Clip>",
+										"graphicsPreset": "TYPE_NULL_SHADING",
+										"layerName": "Default",
+										"lodScale": 1,
+										"path": "content/Hangars/hangar_NewYear/Hangar_Customization/Ball/NY27_Ball_02/sequences/NY27_Ball_02_01.seq",
+										"properties": {
+											"delay": "0",
+											"loop": "1",
+											"loopCount": "-1",
+											"speed": "1"
+										},
+										"weight": 1
+									}
+								]
+							},
+							"BW::DynamicModel": {
+								"castShadows": false,
+								"decorType": "0",
+								"disabledDomains": [
+									"Server"
+								],
+								"isOverlayEnabled": "0",
+								"modelName": "content/Hangars/hangar_NewYear/Hangar_Customization/Ball/NY27_Ball_02/normal/lod0/NY27_Ball_02_01.model"
+							},
+							"BW::VSEComponent": {
+								"autoStart": true,
+								"disabledDomains": [
+									"Server"
+								],
+								"path": "holiday_ops/vscript/plans/holiday_ops/new_balls_fx_plan.xml"
+							},
+							"cgf::TransformComponent": {
+								"disabledDomains": [
+									"Server"
+								],
+								"scale/x": 0.88722,
+								"scale/y": 0.88722,
+								"scale/z": 0.88722
+							},
+							"script::SelectionComponent": {
+								"disabledDomains": [
+									"Server"
+								],
+								"highlight": "1"
+							}
+						},
+						"disableDomains": [
+							"Server"
+						],
+						"flags": [
+							"SelfInactive"
+						],
+						"name": "Visual",
+						"uuid": "ba5e54d1-5632-49d5-8974-be7b4cdc35ca"
+					}
+				],
+				"components": {
+					"cgf::TransformComponent": {
+						"disabledDomains": [
+							"Server"
+						]
+					},
+					"script::AppearanceDelayComponent": {
+						"delay": 0.5,
+						"disabledDomains": [
+							"Server"
+						]
+					}
+				},
+				"name": "appearanceDelayOwner",
+				"uuid": "32182375-aa68-46b4-a8f5-f362e7ab30cd"
+			}
+		],
+		"components": {
+			"cgf::TransformComponent": {
+				"disabledDomains": [
+					"Server"
+				]
+			}
+		},
+		"uuid": "00000000-0000-0000-0000-000000000000"
+	},
+	"version": 5,
+	"versionModules": {}
+}

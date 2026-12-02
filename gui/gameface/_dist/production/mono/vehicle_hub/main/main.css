@@ -686,7 +686,7 @@
   bottom: 30%;
 }/* stylelint-disable selector-no-qualifying-type */
 /* stylelint-disable selector-no-qualifying-type */
-.Background_1089bc1c, .Background_wotPlus_3cf6035a, .Background_crystal_6112fa42, .Background_bpBonus_cf76872, .Background_multiplier_284cda6c {
+.Background_1089bc1c, .Background_wotPlus_3cf6035a, .Background_crystal_6112fa42, .Background_freeXP_6b1a03f6, .Background_bpBonus_cf76872, .Background_multiplier_284cda6c {
   position: absolute;
   top: 0;
   right: 0;
@@ -778,6 +778,13 @@
 }
 .Background_crystal__limit_61072361 {
   background-image: url(R.images.gui.maps.icons.hangar.carousel.cards.corners.crystal_limit);
+}
+
+.Background_freeXP_6b1a03f6 {
+  background: url(R.images.gui.maps.icons.hangar.carousel.cards.corners.freeXP) no-repeat right bottom/contain;
+}
+.Background_freeXP__limit_5753f79d {
+  background-image: url(R.images.gui.maps.icons.hangar.carousel.cards.corners.freeXP_limit);
 }
 
 .Background_bpBonus_cf76872 {
@@ -2551,77 +2558,146 @@ html[lang=ja] .AttackerButton_text_f887a965, html[lang=ko] .AttackerButton_text_
   letter-spacing: 0.9rem;
 }/* stylelint-disable selector-no-qualifying-type */
 /* stylelint-disable selector-no-qualifying-type */
-.Premium_46145a21 {
+.Premium_f8532e3a {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   width: 100%;
+  min-height: 150rem;
+  padding: 17rem;
+  background: url(R.images.gui.maps.icons.vehicle_hub.benefits.premium_bg_xs) no-repeat center/100% 100%;
+}
+.mediaSmall .Premium_f8532e3a {
+  padding: 17rem 37rem;
+  background-image: url(R.images.gui.maps.icons.vehicle_hub.benefits.premium_bg_s);
+}
+.mediaMedium .Premium_f8532e3a {
+  padding: 17rem 55rem;
+  background-image: url(R.images.gui.maps.icons.vehicle_hub.benefits.premium_bg_m);
+}
+.mediaLarge .Premium_f8532e3a {
+  min-height: 200rem;
+  padding: 24rem 37rem;
+  background-image: url(R.images.gui.maps.icons.vehicle_hub.benefits.premium_bg_l);
+}
+.mediaExtraLarge .Premium_f8532e3a {
+  padding: 24rem 70rem;
+  background-image: url(R.images.gui.maps.icons.vehicle_hub.benefits.premium_bg_xl);
+}
+.Premium_base__singleRow_e1015a0e {
   min-height: 112rem;
   padding: 20rem 8rem 12rem;
-  background: url(R.images.gui.maps.icons.vehicle_hub.benefits.premium_bg_small) no-repeat center/100% 100%;
+  background: url(R.images.gui.maps.icons.vehicle_hub.benefits.premium_bg_oneRow_small) no-repeat center/100% 100%;
 }
-.mediaLarge .Premium_46145a21 {
+.mediaSmall .Premium_base__singleRow_e1015a0e {
+  padding: 20rem 8rem 12rem;
+  background-image: url(R.images.gui.maps.icons.vehicle_hub.benefits.premium_bg_oneRow_small);
+}
+.mediaMedium .Premium_base__singleRow_e1015a0e {
+  padding: 20rem 8rem 12rem;
+  background-image: url(R.images.gui.maps.icons.vehicle_hub.benefits.premium_bg_oneRow_small);
+}
+.mediaLarge .Premium_base__singleRow_e1015a0e {
   min-height: 136rem;
-  padding: 31rem 7rem 28rem;
-  background-image: url(R.images.gui.maps.icons.vehicle_hub.benefits.premium_bg_large);
+  padding: 31rem 37rem 28rem;
+  background-image: url(R.images.gui.maps.icons.vehicle_hub.benefits.premium_bg_oneRow_large);
 }
-.mediaExtraLarge .Premium_46145a21 {
+.mediaExtraLarge .Premium_base__singleRow_e1015a0e {
+  padding: 31rem 49rem 28rem;
+  background-image: url(R.images.gui.maps.icons.vehicle_hub.benefits.premium_bg_oneRow_large);
+}
+.mediaLarge .Premium_base__fourInRow_1eb06e9b {
+  padding: 31rem 7rem 28rem;
+}
+.mediaExtraLarge .Premium_base__fourInRow_1eb06e9b {
   padding: 31rem 49rem 28rem;
 }
 
-.Premium_benefit_2adaef1e {
+.Premium_grid_1691df45 {
   display: flex;
-  width: 200rem;
-  padding: 0 2rem;
-}
-.mediaMedium .Premium_benefit_2adaef1e {
-  width: 228rem;
-}
-.mediaLarge .Premium_benefit_2adaef1e {
-  width: 278rem;
-  padding: 0 5rem;
-}
-.mediaExtraLarge .Premium_benefit_2adaef1e {
-  width: 316rem;
-}
-.Premium_benefit__shortened_aa8afe2a {
-  width: 153rem;
-}
-.mediaMedium .Premium_benefit__shortened_aa8afe2a {
-  width: 173rem;
-}
-.mediaLarge .Premium_benefit__shortened_aa8afe2a {
-  width: 210rem;
-}
-.mediaExtraLarge .Premium_benefit__shortened_aa8afe2a {
-  width: 240rem;
-}
-.Premium_benefit_2adaef1e + .Premium_benefit_2adaef1e {
-  margin-left: 5rem;
-}
-.mediaLarge .Premium_benefit_2adaef1e + .Premium_benefit_2adaef1e {
-  margin-left: 0;
+  justify-content: center;
+  width: 100%;
 }
 
-.Premium_content_d6722ba0 {
+.Premium_gridFull_ecbec08e {
+  justify-content: space-between;
+}
+
+.Premium_benefit_f1a7e501 {
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  flex: 0 1 33%;
+  min-width: 0;
+}
+
+.Premium_benefitSecondRow_7c4f6683 {
+  margin-top: 10rem;
+}
+.mediaLarge .Premium_benefitSecondRow_7c4f6683 {
+  margin-top: 15rem;
+}
+.mediaExtraLarge .Premium_benefitSecondRow_7c4f6683 {
+  margin-top: 10rem;
+}
+
+.Premium_benefitWide_504a2aae {
+  flex: 0 1 50%;
+}
+
+.Premium_benefitFourInRow_128e8dd1 {
+  justify-content: flex-start;
+  flex: 0 1 auto;
+  width: 153rem;
+  padding: 0 2rem;
+}
+.mediaMedium .Premium_benefitFourInRow_128e8dd1 {
+  width: 173rem;
+}
+.mediaLarge .Premium_benefitFourInRow_128e8dd1 {
+  width: 210rem;
+  padding: 0 5rem;
+}
+.mediaExtraLarge .Premium_benefitFourInRow_128e8dd1 {
+  width: 240rem;
+}
+.Premium_benefitFourInRow_128e8dd1 + .Premium_benefitFourInRow_128e8dd1 {
+  margin-left: 5rem;
+}
+.mediaLarge .Premium_benefitFourInRow_128e8dd1 + .Premium_benefitFourInRow_128e8dd1 {
+  margin-left: 0;
+}
+.Premium_benefitFourInRow_128e8dd1 .Premium_content_d3cdcc4c {
+  flex: 1;
+}
+
+.Premium_icon_920adfb5 {
+  flex-shrink: 0;
+}
+
+.Premium_content_d3cdcc4c {
   display: flex;
   flex-direction: column;
-  flex: 1;
+  flex: 0 1 auto;
+  min-width: 0;
   margin-left: 10rem;
 }
 
-.Premium_name_f2b278b {
+.Premium_name_f9ceedd0 {
   margin-bottom: 2rem;
   color: rgba(255, 228, 192, 0.9);
   font-size: 18rem;
 }
-.mediaLarge .Premium_name_f2b278b {
-  margin-top: 5rem;
+.mediaLarge .Premium_name_f9ceedd0 {
   margin-bottom: -1rem;
   font-size: 24rem;
   letter-spacing: 0.8rem;
 }
-.mediaExtraLarge .Premium_name_f2b278b {
+.mediaExtraLarge .Premium_name_f9ceedd0 {
   font-size: 28rem;
+}
+.mediaLarge .Premium_base__singleRow_e1015a0e .Premium_name_f9ceedd0 {
+  margin-top: 5rem;
 }
 
 .Premium_description_2a3350ed {
@@ -2686,20 +2762,20 @@ html[lang=ja] .AttackerButton_text_f887a965, html[lang=ko] .AttackerButton_text_
   letter-spacing: 0.8rem;
 }/* stylelint-disable selector-no-qualifying-type */
 /* stylelint-disable selector-no-qualifying-type */
-.Wotplus_c632672c {
+.Wotplus_20919840 {
   display: flex;
   justify-content: center;
   width: 100%;
   min-height: 112rem;
   padding: 20rem 8rem 12rem;
-  background: url(R.images.gui.maps.icons.vehicle_hub.benefits.premium_bg_small) no-repeat center/100% 100%;
+  background: url(R.images.gui.maps.icons.vehicle_hub.benefits.premium_bg_oneRow_small) no-repeat center/100% 100%;
 }
-.mediaLarge .Wotplus_c632672c {
+.mediaLarge .Wotplus_20919840 {
   min-height: 136rem;
   padding: 31rem 7rem 28rem;
-  background-image: url(R.images.gui.maps.icons.vehicle_hub.benefits.premium_bg_large);
+  background-image: url(R.images.gui.maps.icons.vehicle_hub.benefits.premium_bg_oneRow_large);
 }
-.mediaExtraLarge .Wotplus_c632672c {
+.mediaExtraLarge .Wotplus_20919840 {
   padding: 31rem 49rem 28rem;
 }
 

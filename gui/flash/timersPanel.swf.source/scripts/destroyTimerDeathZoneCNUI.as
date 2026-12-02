@@ -2,7 +2,7 @@ package
 {
    import flash.display.BitmapData;
    
-   [Embed(source="/_assets/15_destroyTimerDeathZoneCNUI.png")]
+   [Embed(source="/_assets/20_destroyTimerDeathZoneCNUI.png")]
    public dynamic class destroyTimerDeathZoneCNUI extends BitmapData
    {
       

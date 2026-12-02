@@ -2,7 +2,7 @@ package
 {
    import flash.display.Sprite;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol418")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol422")]
    public dynamic class BoundsUI extends Sprite
    {
       

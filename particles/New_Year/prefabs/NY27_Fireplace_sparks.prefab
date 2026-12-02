@@ -1,0 +1,109 @@
+{
+	"__type__": "cgf::PrefabResource::RawData",
+	"objects": {
+		"children": [
+			{
+				"children": [
+					{
+						"components": {
+							"BW::Particle": {
+								"autoStart": true,
+								"effect": "particles/new_year/effects/ny27_fireplace_sparks.eff"
+							},
+							"cgf::TransformComponent": {}
+						},
+						"flags": [
+							"SelfInactive"
+						],
+						"name": "sparks",
+						"uuid": "ffee59dd-2653-4957-910f-c8d66ee2af87"
+					}
+				],
+				"components": {
+					"BW::Colliders": {
+						"colliders": [
+							{
+								"__ctype__": "BW::BoxColliderDesc",
+								"__cvalue__": {
+									"offset": "((     0.9,       0,       0,       0), (       0,     0.9,       0,       0), (       0,       0,       1,       0), (       0,    0.25,       0,       1))",
+									"size": "((     0.9,       0,       0,       0), (       0,     0.9,       0,       0), (       0,       0,       1,       0), (       0,    0.25,       0,       1))",
+									"transform": "((     0.9,       0,       0,       0), (       0,     0.9,       0,       0), (       0,       0,       1,       0), (       0,    0.25,       0,       1))",
+									"visible": true
+								}
+							}
+						],
+						"disabledDomains": [
+							"Server"
+						]
+					},
+					"BW::SequenceComponent": {
+						"autoStart": false,
+						"disabledDomains": [
+							"Server"
+						],
+						"layers": [
+							{
+								"alwaysEnabled": false,
+								"duration": 3,
+								"pauseOnEnd": false,
+								"tracks": [
+									{
+										"endTime": 3,
+										"object": "ffee59dd-2653-4957-910f-c8d66ee2af87",
+										"parameters": [
+											{
+												"component": "BW::Particle",
+												"keys": [
+													{
+														"value": {
+															"__ctype__": "float",
+															"__cvalue__": 1
+														}
+													},
+													{
+														"time": 3,
+														"value": {
+															"__ctype__": "float",
+															"__cvalue__": 1
+														}
+													}
+												],
+												"object": "ffee59dd-2653-4957-910f-c8d66ee2af87",
+												"property": [
+													{
+														"__ctype__": "std::string",
+														"__cvalue__": "emissionRate"
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					"BW::VSEComponent": {
+						"autoStart": true,
+						"path": "holiday_ops/vscript/plans/holiday_ops/onclick_phone.xml"
+					},
+					"cgf::TransformComponent": {},
+					"script::SelectionComponent": {
+						"disabledDomains": [
+							"Server"
+						],
+						"highlight": "0"
+					}
+				},
+				"name": "Models",
+				"uuid": "51778a7c-327e-416f-8531-98768c87c6f4"
+			}
+		],
+		"components": {
+			"cgf::TransformComponent": {}
+		},
+		"name": "NY27_Fireplace_sparks",
+		"uuid": "00000000-0000-0000-0000-000000000000"
+	},
+	"version": 5,
+	"versionModules": {}
+}
