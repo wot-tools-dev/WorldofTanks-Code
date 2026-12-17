@@ -311,6 +311,60 @@ VALUE = 1
             self.assertTrue((repository / "new.xml").is_file())
             self.assertTrue((repository / "keep-personal.txt").is_file())
 
+    def test_clean_sync_applies_only_the_client_delta_and_can_retry(self):
+        with tempfile.TemporaryDirectory(dir=Path(__file__).resolve().parents[1]) as folder:
+            root = Path(folder)
+            repository = root / "reference"
+            clean = root / "clean"
+            stage = root / "stage"
+            for directory in (repository, clean, stage):
+                directory.mkdir()
+            for relative, before, after, local in (
+                ("same.py", b"old\n", b"old\r\n", b"local edit\n"),
+                ("change.py", b"old\n", b"updated\n", b"old\r\n"),
+                ("remove.py", b"old\n", None, b"old\n"),
+                ("new.py", None, b"new\n", None),
+                ("omitted.py", b"old\n", b"updated\n", None),
+                ("my-mod.py", None, None, b"mod\n"),
+                ("README.md", b"updater\n", None, b"clean docs\n"),
+            ):
+                for directory, content in ((repository, before), (stage, after), (clean, local)):
+                    if content is not None:
+                        (directory / relative).write_bytes(content)
+
+            update_repository.run(["git", "init"], cwd=repository)
+            update_repository.run(["git", "add", "."], cwd=repository)
+            update_repository.run(
+                ["git", "-c", "user.name=Test", "-c", "user.email=test@example.com",
+                 "commit", "-m", "Baseline"], cwd=repository,
+            )
+            baseline, from_git = update_repository.load_clean_baseline(repository, clean, "HEAD")
+            files = update_repository.collect_stage(stage, {})
+            plan = update_repository.plan_clean_sync(clean, stage, baseline, files, from_git)
+            self.assertEqual(
+                {"added": ["new.py"], "updated": ["change.py"], "deleted": ["remove.py"]}, plan
+            )
+            update_repository.apply_sync(clean, stage, plan)
+            self.assertEqual({}, {
+                action: paths for action, paths in
+                update_repository.plan_clean_sync(clean, stage, baseline, files, from_git).items()
+                if paths
+            })
+            update_repository.write_clean_sync_state(repository, clean, files)
+            baseline, from_git = update_repository.load_clean_baseline(repository, clean, "unused")
+            self.assertFalse(from_git)
+            (clean / "change.py").write_bytes(b"another local edit\n")
+            self.assertEqual(b"local edit\n", (clean / "same.py").read_bytes())
+            self.assertEqual(b"mod\n", (clean / "my-mod.py").read_bytes())
+            self.assertEqual(b"clean docs\n", (clean / "README.md").read_bytes())
+
+            (stage / "new.py").write_bytes(b"next release\n")
+            files = update_repository.collect_stage(stage, {})
+            self.assertEqual(
+                {"added": [], "updated": ["new.py"], "deleted": []},
+                update_repository.plan_clean_sync(clean, stage, baseline, files, from_git),
+            )
+
     def test_manifest_cannot_claim_protected_updater_files(self):
         with tempfile.TemporaryDirectory(dir=Path(__file__).resolve().parents[1]) as folder:
             repository = Path(folder)

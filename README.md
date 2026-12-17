@@ -17,6 +17,24 @@ workspace for retry. Pass `--no-default-branch-update` to skip the settings upda
 for example `python -B update_repository.py --apply --commit --push --no-default-branch-update`.
 Dry runs and updates without `--push` do not change GitHub settings.
 
+## Local clean checkout
+
+The updater also applies client file changes to
+`%USERPROFILE%\PycharmProjects\WorldOfTanksCodeClean`. It adds new client files,
+replaces changed client files that exist in the checkout, and deletes client
+files removed upstream. Files outside the upstream delta are left alone. If an
+upstream change touches a file you customized locally, the import replaces that
+file or deletes it if it was removed upstream.
+
+The clean checkout stays on its current branch and its changes are left for
+you to stage, commit, and push. The first sync uses client 2.4.2.0 build 1007
+as its baseline. Later runs remember the last applied import in an ignored
+state file in this reference repository. Dry runs preview both updates. Pass
+`--no-clean-repository` for a reference-only import, or
+`--clean-repository PATH` to choose the destination before the first sync.
+If the destination starts at a different release, pass `--clean-baseline REV`
+with the matching reference Git revision on the first sync.
+
 ## Repository contents
 
 - Python source decompiled from `.pyc`/`.pyo`, without the usual bytecode and

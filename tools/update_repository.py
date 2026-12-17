@@ -16,6 +16,7 @@ import shutil
 import struct
 import subprocess
 import sys
+import tempfile
 import time
 import xml.etree.ElementTree as ET
 import zipfile
@@ -45,11 +46,15 @@ load_local_env(Path(__file__).resolve().parents[1] / ".env")
 
 MANIFEST_NAME = ".wot-repository-manifest.json"
 MANIFEST_FORMAT = 1
+CLEAN_SYNC_STATE_NAME = ".wot-clean-sync-state.json"
+CLEAN_SYNC_TEMP_NAME = ".wot-clean-sync-state.tmp"
+CLEAN_SYNC_BASELINE = "bc82b7700c337e51988dc806c0c4dc67ad34b84a"  # 2.4.2.0 #1007
 RECOVERY_FORMAT = 3
 RECOVERY_STATE_NAME = "recovery-state.json"
 DEFAULT_CLIENT = os.environ.get("WOT_CLIENT_ROOT")
 DEFAULT_UNDEC = os.environ.get("WOT_UNDEC_EXE")
 DEFAULT_FFDEC = os.environ.get("FFDEC_EXE")
+DEFAULT_CLEAN_REPOSITORY = Path.home() / "PycharmProjects" / "WorldOfTanksCodeClean"
 
 # Source, configuration, localization, and structural resources intentionally
 # retained by the clean repository.  Large rendered/media payloads are omitted.
@@ -81,7 +86,7 @@ PROTECTED_ROOTS = {
 }
 PROTECTED_FILES = {
     ".gitignore", "README.md", "update_repository.bat", "update_repository.py",
-    MANIFEST_NAME,
+    MANIFEST_NAME, CLEAN_SYNC_STATE_NAME, CLEAN_SYNC_TEMP_NAME,
 }
 VERSION_RE = re.compile(r"v?\.?\s*(\d+(?:\.\d+){3})\s*#\s*(\d+)")
 DECOMPILER_HEADER_PATTERNS = (
@@ -1246,6 +1251,103 @@ def plan_sync(repository: Path, stage: Path, old_manifest: dict, new_files: dict
     return {"added": added, "updated": updated, "deleted": stale, "unchanged": unchanged}
 
 
+def load_clean_baseline(repository: Path, clean: Path, revision: str) -> tuple[dict, bool]:
+    state = repository / CLEAN_SYNC_STATE_NAME
+    if state.is_file():
+        try:
+            saved = json.loads(state.read_text(encoding="utf-8"))
+            if not isinstance(saved["repository"], str) or not isinstance(saved["files"], dict):
+                raise ValueError("expected a repository path and file hashes")
+        except (ValueError, KeyError, TypeError) as exc:
+            raise UpdateError("Invalid clean sync state %s: %s" % (state, exc)) from exc
+        if Path(saved["repository"]) != clean:
+            raise UpdateError("Clean sync state belongs to %s" % saved["repository"])
+        return saved["files"], False
+
+    commit, = git_lines(
+        repository, "rev-parse", "--verify", "--end-of-options", revision + "^{commit}"
+    )
+    tree = run(["git", "ls-tree", "-r", "-z", "--full-tree", commit], cwd=repository)
+    baseline = {}
+    for entry in tree.stdout.split(b"\0"):
+        if not entry:
+            continue
+        metadata, name = entry.split(b"\t", 1)
+        mode, kind, digest = metadata.split()
+        relative = name.decode("utf-8")
+        root = relative.split("/", 1)[0]
+        if kind == b"blob" and mode.startswith(b"100") and (
+            not root.startswith(".") and root not in PROTECTED_ROOTS
+            and relative not in PROTECTED_FILES
+        ):
+            baseline[relative] = digest.decode("ascii")
+    return baseline, True
+
+
+def matches_git_blob(path: Path, digest: str) -> bool:
+    data = path.read_bytes()
+    raw = hashlib.sha1(b"blob %d\0" % len(data))
+    raw.update(data)
+    if raw.hexdigest() == digest:
+        return True
+    if b"\0" in data or b"\r\n" not in data:
+        return False
+    # The reference repository has core.autocrlf enabled.
+    normalized = data.replace(b"\r\n", b"\n")
+    blob = hashlib.sha1(b"blob %d\0" % len(normalized))
+    blob.update(normalized)
+    return blob.hexdigest() == digest
+
+
+def plan_clean_sync(
+    clean: Path, stage: Path, baseline: dict, new_files: dict, git_baseline: bool
+) -> dict:
+    plan = {"added": [], "updated": [], "deleted": []}
+    paths = sorted(baseline.keys() | new_files.keys())
+    removed_names = {os.path.normcase(relative) for relative in baseline.keys() - new_files.keys()}
+    progress = Progress("Comparing clean repository baseline", len(paths))
+    for index, relative in enumerate(paths, 1):
+        progress.update(index - 1)
+        previous = baseline.get(relative)
+        current = new_files.get(relative)
+        if previous is not None and current is not None:
+            if git_baseline:
+                if matches_git_blob(stage / relative, previous):
+                    continue
+            elif previous == current["sha256"]:
+                continue
+
+        path = validate_managed_relative(relative)
+        target = clean / Path(path.as_posix())
+        if target.resolve() != target:
+            raise UpdateError("Clean sync path traverses a link: %s" % target)
+        if target.exists() and not target.is_file():
+            raise UpdateError("Clean sync path is not a regular file: %s" % target)
+        if current is None:
+            if target.is_file():
+                plan["deleted"].append(relative)
+        elif target.is_file():
+            # On Windows the earlier spelling of a case-only rename will be deleted.
+            if os.path.normcase(relative) in removed_names or sha256_file(target) != current["sha256"]:
+                plan["updated"].append(relative)
+        elif previous is None:
+            plan["added"].append(relative)
+    progress.update(len(paths), finished=True)
+    return plan
+
+
+def write_clean_sync_state(repository: Path, clean: Path, files: dict) -> None:
+    state = repository / CLEAN_SYNC_STATE_NAME
+    temporary = repository / CLEAN_SYNC_TEMP_NAME
+    baseline = {relative: metadata["sha256"] for relative, metadata in files.items()}
+    try:
+        with temporary.open("w", encoding="utf-8") as stream:
+            json.dump({"repository": str(clean), "files": baseline}, stream)
+        os.replace(temporary, state)
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
 def apply_sync(repository: Path, stage: Path, plan: dict) -> None:
     repository_resolved = repository.resolve()
     possible_empty_directories = set()
@@ -1273,9 +1375,13 @@ def apply_sync(repository: Path, stage: Path, plan: dict) -> None:
         if resolved_parent != repository_resolved and repository_resolved not in resolved_parent.parents:
             raise UpdateError("Refusing to write outside repository: %s" % target)
         target.parent.mkdir(parents=True, exist_ok=True)
-        temporary = target.with_name(target.name + ".wot-update-tmp")
-        shutil.copyfile(str(source), str(temporary))
-        os.replace(str(temporary), str(target))
+        with tempfile.NamedTemporaryFile(dir=target.parent, delete=False) as stream:
+            temporary = Path(stream.name)
+        try:
+            shutil.copyfile(str(source), str(temporary))
+            os.replace(temporary, target)
+        finally:
+            temporary.unlink(missing_ok=True)
         completed += 1
         progress.update(completed)
     # Remove only empty parents of files deleted through the old manifest.
@@ -1374,6 +1480,17 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--client", default=DEFAULT_CLIENT)
     parser.add_argument("--repository", default=str(Path(__file__).resolve().parents[1]))
+    parser.add_argument(
+        "--clean-repository", type=Path, default=DEFAULT_CLEAN_REPOSITORY,
+        help="Local WorldOfTanksCodeClean checkout to update",
+    )
+    parser.add_argument(
+        "--no-clean-repository", action="store_true", help="Skip the local clean checkout",
+    )
+    parser.add_argument(
+        "--clean-baseline", default=CLEAN_SYNC_BASELINE,
+        help="Reference Git revision already present in the clean checkout (first sync only)",
+    )
     parser.add_argument("--undec", default=DEFAULT_UNDEC, help="WOT-UnDec.exe")
     parser.add_argument("--ffdec", default=DEFAULT_FFDEC, help="ffdec-cli.exe or 'off'")
     parser.add_argument(
@@ -1409,6 +1526,12 @@ def main(argv=None) -> int:
     client = Path(args.client).resolve(strict=True)
     repository = Path(args.repository).resolve(strict=True)
     validate_layout(client, repository)
+    clean = None
+    if not args.no_clean_repository:
+        clean = args.clean_repository.resolve()
+        validate_layout(client, clean)
+        if clean == repository or clean in repository.parents or repository in clean.parents:
+            raise UpdateError("The reference and clean repository paths must not overlap")
     version, build = parse_version(client / "version.xml")
     branch = version + "/" + build
     print("Client version: %s #%s" % (version, build))
@@ -1518,11 +1641,23 @@ def main(argv=None) -> int:
                 print("  %-7s %s" % (action[:-1], relative))
             if len(plan[action]) > 25:
                 print("  ... %d more %s files" % (len(plan[action]) - 25, action))
+        if clean is not None:
+            baseline, git_baseline = load_clean_baseline(repository, clean, args.clean_baseline)
+            clean_plan = plan_clean_sync(clean, stage, baseline, files, git_baseline)
+            print(
+                "Clean checkout (%s): %d add, %d update, %d delete"
+                % (str(clean), *(len(clean_plan[key]) for key in ("added", "updated", "deleted")))
+            )
         if not args.apply:
             print(
                 "Dry run complete. The processed workspace was cached for the apply run."
             )
             return 0
+        if clean is not None:
+            if any(clean_plan.values()):
+                print("Applying file changes to the clean checkout...", flush=True)
+                apply_sync(clean, stage, clean_plan)
+            write_clean_sync_state(repository, clean, files)
         apply_sync(repository, stage, plan)
         print("Writing repository manifest...", flush=True)
         write_manifest(repository, version, build, files, extracted)
