@@ -557,7 +557,6 @@ class OpenLinkEvent(SharedEvent):
     WOT_PLUS_STEAM_SHOP = 'wotPlusSteamURL'
     WOT_PLUS_SHOP = 'wotPlusShopURL'
     STEAM_SUBSCRIPTION_MANAGEMENT = 'steamSubscriptionManagementURL'
-    LOOT_BOXES_LIST = 'lootBoxesList'
     REPORT_CONTENT = 'reportContent'
     OPEN_BUNDLE_STEPS = 'openBundleSteps'
 
